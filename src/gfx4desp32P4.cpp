@@ -10268,6 +10268,14 @@ bool gfx4desp32P4::CheckBoundaryJPEG(int tx2, int ty2, int tw2, int th2, int ttw
     return true;		
 }
 
+/****************************************************************************/
+/*!
+  @brief  create a CANVAS buffer with width and height dimensions
+  @param  w - width of CANVAS buffer
+  @param  h - height of CANVAS buffer
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::SetCanvasDimensions(int w, int h){
 	__canvasWidth = w;
 	__canvasHeight = h;
@@ -10280,6 +10288,14 @@ void gfx4desp32P4::SetCanvasDimensions(int w, int h){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  create a blend CANVAS buffer with width and height dimensions
+  @param  w - width of blend CANVAS buffer
+  @param  h - height of blend CANVAS buffer
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::SetBlendCanvasDimensions(int w, int h){
 	__canvasWidthARGB = w;
 	__canvasHeightARGB = h;
@@ -10292,6 +10308,18 @@ void gfx4desp32P4::SetBlendCanvasDimensions(int w, int h){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  show rectangular area of CANVAS buffer from given co-ordinates 
+  @param  x - x position in CANVAS buffer
+  @param  y - y position in CANVAS buffer
+  @param  w - width of area of CANVAS buffer
+  @param  h - height of area of CANVAS buffer
+  @param  tx - x position in current frame buffer to show CANVAS buffer area
+  @param  ty - y position in current frame buffer to show CANVAS buffer area
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::ShowCanvas(int x, int y, int w, int h, int tx, int ty){
 	int ttx, tty, ttw, tth;
 	int fbtemp = frame_buffer;
@@ -10316,6 +10344,22 @@ void gfx4desp32P4::ShowCanvas(int x, int y, int w, int h, int tx, int ty){
 	__canvasWindow = true;
 }
 
+/****************************************************************************/
+/*!
+  @brief  show rectangular area of CANVAS buffer and blend with selected frame buffer from given co-ordinates 
+  @param  fb - frame buffer to blend
+  @param  fb2 - secondary frame buffer to blend
+  @param  px - y position in 1st buffer
+  @param  py - y position in 1st buffer
+  @param  x - y position in 2nd buffer
+  @param  y - y position in 2nd buffer
+  @param  w - width of area of frame buffer
+  @param  h - height of area of frame buffer
+  @param  tx - x position in current frame buffer to show buffer area
+  @param  ty - y position in current frame buffer to show buffer area
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::ShowCanvas(int fb, int fb2, int px, int py, int x, int y, int w, int h, int tx, int ty){
 	int ttx, tty, ttw, tth;
 	int ppx, ppy, ppw, pph;
@@ -10356,6 +10400,14 @@ void gfx4desp32P4::ShowCanvas(int fb, int fb2, int px, int py, int x, int y, int
 	__canvasWindowARGB = true;
 }
 
+/****************************************************************************/
+/*!
+  @brief  simple command to update canvas after previous ShowCanvas been called 
+  @param  x - x target position to show CANVAS
+  @param  y - y target position in show CANVAS
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::UpdateCanvas(int tx, int ty){
 	if (!__canvasWindow) return;
 	if (tx != 0xffff && ty != 0xffff){
@@ -10365,6 +10417,14 @@ void gfx4desp32P4::UpdateCanvas(int tx, int ty){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  simple command to update canvas after previous ShowCanvas been called 
+  @param  x - x target position to show blended CANVAS
+  @param  y - y target position in show blended CANVAS
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::UpdateBlendCanvas(int tx, int ty){
 	if (!__canvasWindowARGB) return;
 	if (tx != 0xffff && ty != 0xffff){
