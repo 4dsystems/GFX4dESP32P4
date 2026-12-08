@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #pragma once
 #ifndef PPA_ACCELERATOR_H
 #define PPA_ACCELERATOR_H

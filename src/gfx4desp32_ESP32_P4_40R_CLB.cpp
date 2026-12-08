@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #include "gfx4desp32_ESP32_P4_40R_CLB.h"
 
 gfx4desp32_ESP32_P4_40R_CLB::gfx4desp32_ESP32_P4_40R_CLB()

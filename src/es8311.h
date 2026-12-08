@@ -4,6 +4,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/*
+ * Modified by 4D Systems Pty Ltd: adapted from Espressif's es8311 component
+ * (esp-bsp). Changes: driver/i2c.h is no longer included and the I2C port
+ * parameter of es8311_create is an unsigned int instead of i2c_port_t.
+ */
+
 /**
  * @file
  * @brief ES8311 driver

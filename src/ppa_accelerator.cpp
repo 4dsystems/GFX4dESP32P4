@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #include "ppa_accelerator.h"
 
 #define ppa_Swap(a, b)                                                              \

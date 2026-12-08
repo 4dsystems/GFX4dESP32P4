@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #include "gfx4desp32P4_touch.h"
 #include "driver/jpeg_decode.h"
 #include "jpeg_decoder.h"

@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: Apache-2.0
  *
- * Modified: compiled only for ESP-IDF < 6.0 (Arduino ESP32 core 3.x)
+ * Modified by 4D Systems Pty Ltd: taken from ESP-IDF (components/esp_lcd, v5.4/v5.5).
+ * Changes: esp_async_fbcpy_install takes a non-const config, and the file is
+ * compiled only for ESP-IDF < 6.0 (Arduino ESP32 core 3.x).
  */
 
 #pragma once
