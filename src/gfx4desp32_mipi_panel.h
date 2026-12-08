@@ -6,8 +6,6 @@
 #include "Wire.h"
 #include "rom/cache.h"
 #include "gfx4desp32_mipi_common.h"
-//#include "esp_async_memcpy.h"
-//#include "esp_async_fbcpy.h"
 
 #define DISPLAY_INTERFACE             DISP_INTERFACE_MIPI
 
@@ -110,12 +108,6 @@ private:
     bool __lcd_rgb_panel_fill_bounce_buffer(uint8_t* buffer);
 
     void FlushArea(int y1, int y2, int xpos);
-	//async_memcpy_config_t config;//ASYNC_MEMCPY_DEFAULT_CONFIG();
-	//esp_async_fbcpy_config_t configfbcpy;
-// update the maximum data stream supported by underlying DMA engine
-    //config.backlog = 8;
-    //async_memcpy_handle_t driver = NULL;
-	//esp_async_fbcpy_handle_t driverfbcpy = NULL;
 
 protected:
     int touchXraw;
@@ -190,11 +182,9 @@ public:
 	virtual void AudioInit() override;
 	virtual void DrawDitheredGradientRectToFrameBuffer(uint8_t fb, int x1, int y1, int x2, int y2, int32_t colfrom, int32_t colto, bool Orientation) override;
 	virtual void SetVisibleFrameBuffer(uint8_t sel) override;
-	//virtual void RectangleFilledPPA(int x1, int y1, int x2, int y2, uint32_t color) = 0;
 	
     void* wb = NULL;
-	//esp_panel_lcd_vendor_init_cmd_t* lcd_init_cmds = NULL;
-    //int32_t __scrWidth;
+
 	int32_t __scrWidth24;
     //int32_t __scrHeight;
     int32_t low_Y;

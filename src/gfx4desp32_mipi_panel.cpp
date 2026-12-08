@@ -35,7 +35,6 @@
 #include "Wire.h"
 #include "esp_idf_version.h"
 
-//#include "esp_async_memcpy.h"
 #include "esp_heap_caps.h"
 #include "hal/cache_hal.h"
 
@@ -102,25 +101,7 @@ gfx4desp32_mipi_panel::gfx4desp32_mipi_panel(
 gfx4desp32_mipi_panel::~gfx4desp32_mipi_panel() {}
 
 void gfx4desp32_mipi_panel::FrameBufferCopy(uint8_t* srcbuff, int srcX1, int srcY1, int srcX2, int srcY2, uint8_t* destbuff, int destX, int destY){
-  /*
-  esp_async_fbcpy_trans_desc_t fbcpy_trans_config = {
-	.src_buffer = srcbuff,
-    .dst_buffer = (void *)SelectFB(frame_buffer),
-    .src_buffer_size_x = st_hres,
-    .src_buffer_size_y = st_hres,
-    .dst_buffer_size_x = st_hres,
-    .dst_buffer_size_y = st_vres,
-    .src_offset_x = srcX1,
-    .src_offset_y = srcY1,
-    .dst_offset_x = destX,
-    .dst_offset_y = destY,
-    .copy_size_x = srcX2 - srcX1,
-    .copy_size_y = srcY2 - srcY1,
-    .pixel_format_unique_id = {
-      .color_type_id = mipi_dpi_panel->in_color_format,
-    }
-  };
-  */
+  
 }
 
 void gfx4desp32_mipi_panel::DisplayInit(int* mpconfig, int freq) {

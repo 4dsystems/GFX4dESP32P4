@@ -68,8 +68,6 @@
 #define BEGIN_WITH_BACKLIGHT_OFF    false
 #define BEGIN_WITH_BACKLIGHT_ON     true
 
-//#define DEFAULT_PIN_NUM_BK_LIGHT    2
-
 #define DEFAULT_DISPLAY             "default_display"
 
 #define ALICEBLUE                   0xF7DF
