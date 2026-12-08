@@ -543,12 +543,14 @@ esp_err_t panel_jd9365_swap(esp_lcd_panel_t *panel, bool swap_x, bool swap_y)
     if (swap_x) {
         madctl_val |= 0x40;
     } else {
-        madctl_val &= ~0x20;
+        // madctl_val &= ~0x20;
+        madctl_val &= ~0x40;
     }
     if (swap_y) {
         madctl_val |= 0x80;
     } else {
-        madctl_val &= ~0x20;
+        // madctl_val &= ~0x20;
+        madctl_val &= ~0x80;
     }
 
     ESP_RETURN_ON_ERROR(esp_lcd_panel_io_tx_param(io, LCD_CMD_MADCTL, (uint8_t []) {
