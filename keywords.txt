@@ -139,6 +139,7 @@ MoveTo	KEYWORD2
 Opacity	KEYWORD2
 Open4dFont	KEYWORD2
 Open4dGFX	KEYWORD2
+OpenMJPEGvideoStream	KEYWORD2
 Orbit	KEYWORD2
 Orientation	KEYWORD2
 outofrange	KEYWORD2

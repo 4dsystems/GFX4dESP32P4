@@ -124,7 +124,6 @@ void gfx.PutPixelAlpha(x, y, colour, alpha), void; // Draws a pixel to the curre
 //			:         with half alpha at the same x and y position.
 //
 
-
 int16_t gfx.getHeight(), word; // Returns the height of the display in pixels.
 // Syntax	: gfx.getHeight();
 // Usage	: gfx.getHeight();
@@ -137,19 +136,19 @@ int16_t gfx.getWidth(), word; // Returns the width of the display in pixels.
 // Notes 	: Returns the width of the display in pixels.
 //
 
-uint16_t gfx.getLastJPEGwidth(), word;  // Returns the width of the Last JPEG decoded in pixels.
+uint16_t gfx.getLastJPEGwidth(), word; // Returns the width of the Last JPEG decoded in pixels.
 // Syntax	: gfx.getLastJPEGwidth();
 // Usage	: gfx.getLastJPEGwidth();
 // Notes 	: Returns the width of the Last JPEG decoded in pixels.
 //
 
-uint16_t gfx.getLastJPEGheight(), word;  // Returns the height of the Last JPEG decoded in pixels.
+uint16_t gfx.getLastJPEGheight(), word; // Returns the height of the Last JPEG decoded in pixels.
 // Syntax	: gfx.getLastJPEGheight();
 // Usage	: gfx.getLastJPEGheight();
 // Notes 	: Returns the height of the Last JPEG decoded in pixels.
 //
 
-uint16_t gfx.getLastJPEGpaddingWidth(), word;  // Returns the last width of padding after the last decoded JPEG.
+uint16_t gfx.getLastJPEGpaddingWidth(), word; // Returns the last width of padding after the last decoded JPEG.
 // Syntax	: gfx.getLastJPEGpaddingWidth();
 // Usage	: gfx.getLastJPEGpaddingWidth();
 // Notes 	: Returns the last width of padding after the last decoded JPEG.
@@ -241,19 +240,19 @@ void gfx.DrawFrameBufferAreaPPA(fbnum, x1, y1, x2, y2), void; // Uses the PPA ac
 void gfx.DrawFrameBufferAreaXY(fbnum, x1, y1, x2, y2, x, y), void; // Draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position
 // Syntax	: gfx.DrawFrameBufferAreaXY(fbnum, x1, y1, x2, y2, x, y);
 // Usage	: gfx.DrawFrameBufferAreaXY(1, 200, 200, 399, 399, 100, 100);
-// Notes	: Draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position.
+// Notes 	: Draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position.
 //
 
 void gfx.DrawFrameBufferAreaXYPPA(fbnum, x1, y1, x2, y2, x, y), void; // Draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position
 // Syntax	: gfx.DrawFrameBufferAreaXYPPA(fbnum, x1, y1, x2, y2, x, y);
 // Usage	: gfx.DrawFrameBufferAreaXYPPA(1, 200, 200, 399, 399, 100, 100);
-// Notes	: Uses the PPA Accelerator to draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position.
+// Notes 	: Uses the PPA Accelerator to draw the rectangular area specified by the diagonal (x1, y1), (x2, y2) from the selected framebuffer fbnum at x, y position.
 //
 
 void gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY, altX, altY, fb2), void; // Draw the rectangular area and apply scale, mirror and rotate actions
 // Syntax	: gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY, altX, altY, fb2);
 // Usage	: gfx.DrawFrameBufferAreaScaleRotate(1, 200, 200, 100, 100, 90, 200, 200, true, false, 400, 100, -1);
-// Notes	: if fb2 not assigned or set to -1 draw the output to current frame buffer.
+// Notes 	: if fb2 not assigned or set to -1 draw the output to current frame buffer.
 //
 
 void gfx.MergeFrameBuffers(fbto, fbfrom1, fbfrom2, transColor), void; // Merge 2 frame buffers and send to specified frame buffer.
@@ -307,34 +306,34 @@ int16_t gfx.getY(), word; // Returns the current Y position of the cursor.
 // Notes 	: Returns the current Y position of the cursor.
 //
 
-int16_t gfx.getAngle(), word; Returns the last calculated angle in Angular functions
+int16_t gfx.getAngle(), word; // Returns the last calculated angle in Angular functions
 // Syntax	: gfx.getAngle();
 // Usage	: gfx.getAngle();
-// Notes	: returns the last calculated angle in Angular functions.
+// Notes 	: returns the last calculated angle in Angular functions.
 //
 
 void gfx.TextMarginsXfromScrollWindow(), void; // Sets the text x cursor minimum and maximums to Scroll window X min, max
 // Syntax	: gfx.TextMarginsXfromScrollWindow();
 // Usage	: gfx.TextMarginsXfromScrollWindow();
-// Notes	: Enables text to wrap within the bounds of scroll window size.
+// Notes 	: Enables text to wrap within the bounds of scroll window size.
 //
 
 void gfx.TextCursorXYfromScrollWindow(), void; // Sets text x and y cursor to top left of scroll window.
 // Syntax	: gfx.TextCursorXYfromScrollWindow();
 // Usage	: gfx.TextCursorXYfromScrollWindow();
-// Notes	: Sets text x and y cursor to top left of scroll window.
+// Notes 	: Sets text x and y cursor to top left of scroll window.
 //
 
 void gfx.TextMarginMinX(pixels), void; // Sets the minimum cursor X for text wrapping
 // Syntax	: gfx.TextMarginMinX(pixels);
 // Usage	: gfx.TextMarginMinX(50);
-// Notes	: Sets the minimum cursor X for text wrapping.
+// Notes 	: Sets the minimum cursor X for text wrapping.
 //
 
 void gfx.TextMarginMaxX(pixels), void; // Sets the maximum cursor X for text wrapping
 // Syntax	: gfx.TextMarginMaxX(pixels);
 // Usage	: gfx.TextMarginMaxX(450);
-// Notes	: Sets the maximum cursor X for text wrapping.
+// Notes 	: Sets the maximum cursor X for text wrapping.
 //
 
 void gfx.Clipping(mode), void; // Enables previously defined clipping area.
@@ -409,13 +408,13 @@ void gfx.Arc(x, y, r, quadrants, colour), void; // Draw a 90-degree Arc with cen
 void gfx.ArcAA(x, y, r, ir, sA, eA, color, rounded), void; // Draw an anti aliased Arc at (x, y) using specified option
 // Syntax	: gfx.ArcAA(x, y, r, ir, sA, eA, color, rounded);
 // Usage	: gfx.ArcAA(200, 200, 100, 90, 45, 135, RED, true);
-// Notes	: Draw an anti aliased Arc at (x, y) using specified options with round or straight ends.
+// Notes 	: Draw an anti aliased Arc at (x, y) using specified options with round or straight ends.
 //
 
 void gfx.drawArc(x, y, r1, r2, sA, eA, color), void; // Draw an anti aliased Arc at (x, y) using specified option
 // Syntax	: gfx.drawArc(x, y, r1, r2, sA, eA, color);
 // Usage	: gfx.drawArc(200, 200, 100, 90, 45, 135, RED);
-// Notes	: Draw an anti aliased Arc at (x, y) using specified options without arc ending.
+// Notes 	: Draw an anti aliased Arc at (x, y) using specified options without arc ending.
 //
 
 void gfx.RectangleFilledX(x1, y1, x2, y2, colour), void; // Draws a rectangle to the current frame buffer with color parameter switch
@@ -448,7 +447,7 @@ void gfx.Rectangle(x1, y1, x2, y2 [, w], colour), void; // Draws a rectangle hav
 // Usage	: gfx.Rectangle(20, 50, 120, 160, MAGENTA);
 // Usage	: gfx.Rectangle(20, 50, 120, 160, 6, MAGENTA);
 // Notes 	: Draws a rectangle having a diagonal with endpoints at (x1, y1) and (x2, y2) with colour 'colour'.
-//      	: Can have an optional line width for drawing thicker outline rectangles.
+//			: Can have an optional line width for drawing thicker outline rectangles.
 //
 
 void gfx.Orientation([orient]), void; // Changes the screen orientation to LANDSCAPE, LANDSCAPE_R, PORTRAIT or PORTRAIT_R, query the current orientation.
@@ -534,39 +533,39 @@ void gfx.SetCanvasDimensions(int w, int h), void; // Sets the Canvas frame buffe
 // Syntax	: gfx.SetCanvasDimensions(w, h);
 // Usage	: gfx.SetCanvasDimensions(1280, 1280);
 // Notes 	: Sets the canvas CANVAS_BUFFER_ARGB prior to using DrawToframebuffer command.
-//          	: The Blend canvas can be larger than the displays size and moved over another frame
-//          	: buffer.
+//			: The Blend canvas can be larger than the displays size and moved over another frame
+//			: buffer.
 //
 
 void gfx.SetBlendCanvasDimensions(int w, int h), void; // Sets the Canvas frame buffer size.
 // Syntax	: gfx.SetBlendCanvasDimensions(w, h);
 // Usage	: gfx.SetBlendCanvasDimensions(1280, 1280);
 // Notes 	: Sets the blend canvas CANVAS_BUFFER_ARGB prior to using DrawToframebuffer command.
-//          	: The PrintImageFromFrameBuffercanvas can be larger than the displays size and moved over another frame
-//          	: buffer.
+//			: The PrintImageFromFrameBuffercanvas can be larger than the displays size and moved over another frame
+//			: buffer.
 //
 
 void gfx.ShowCanvas(fb, fb2, [px, py, ]x, y, w, h, tx, ty), void; // Shows the Blended frame buffer to current framebuffer.
 // Syntax	: gfx.ShowCanvas(fb, fb2, px, py, x, y, w, h, tx, ty);
 // Usage	: gfx.ShowCanvas(1, CANVAS_BUFFER_ARGB, 0, 0, posX, posY, 800, 400, 0, 200);
-// Notes 	: Shows the contents of blended frame buffers fb and fb2 using specified co-ordinates. 
-//	 	: fb2 can be 16 bit or alpha 24 bit frame buffers.
-// 	 	: px and py are the source frame buffer (bg) co-ordinates for start of frame buffer position and only used
-// 		: when Blending
+// Notes 	: Shows the contents of blended frame buffers fb and fb2 using specified co-ordinates.
+//			: fb2 can be 16 bit or alpha 24 bit frame buffers.
+//			: px and py are the source frame buffer (bg) co-ordinates for start of frame buffer position and only used
+//			: when Blending
 //
 
 void gfx.UpdateBlendCanvas(), void; // Updates and shows changes made to the CANVAS_BUFFER_ARGB to the current frame buffer.
 // Syntax	: gfx.UpdateBlendCanvas();
 // Usage	: gfx.UpdateBlendCanvas();
-// Notes 	: Updates only the CANVAS_BUFFER_ARGB and displays to current frame buffer. 
-// Notes 	: gfx.ShowCanvas must be called before use.
+// Notes 	: Updates only the CANVAS_BUFFER_ARGB and displays to current frame buffer.
+//			: gfx.ShowCanvas must be called before use.
 //
 
 void gfx.updateCanvas(), void; // Updates and shows changes made to the CANVAS_BUFFER to the current frame buffer.
 // Syntax	: gfx.updateCanvas();
 // Usage	: gfx.updateCanvas();
-// Notes 	: Updates only the CANVAS_BUFFER and displays to current frame buffer. 
-// Notes 	: gfx.ShowCanvas must be called before use.
+// Notes 	: Updates only the CANVAS_BUFFER and displays to current frame buffer.
+//			: gfx.ShowCanvas must be called before use.
 //
 
 void gfx.BlendAlphaBufferLevel(bool bl), void; // Sets the behaviour of alpha blending when writing CANVAS_BUFFER_ARGB
@@ -576,7 +575,7 @@ void gfx.BlendAlphaBufferLevel(bool bl), void; // Sets the behaviour of alpha bl
 // Notes 	: Sets blending characteristics for the Blend Canvas when writing at a pixel level.
 //
 
-void gfx.PPAblendTransAlpha(btcol, btEN, balphVal,baEN), void; // Sets blending parmaeters for Blend Canvas.
+void gfx.PPAblendTransAlpha(btcol, btEN, balphVal, baEN), void; // Sets blending parmaeters for Blend Canvas.
 // Syntax	: gfx.setJPEGinputBufferSize(btcol, btEN, balphVal,baEN);
 // Usage	: gfx.setJPEGinputBufferSize(BLACK, true, 127 false);
 // Notes 	: Sets blending characteristics for the Blend Canvas.
@@ -586,17 +585,16 @@ void gfx.setJPEGinputBufferSize(s), void; // Sets the input buffer size for JPEG
 // Syntax	: gfx.setJPEGinputBufferSize(s);
 // Usage	: gfx.setJPEGinputBufferSize(128 * 1024);
 // Notes 	: Sets the JPEG decode input buffer to allocate space for larger JPEG images used on the CANVAS_BUFFER.
-//          	: Must be used before gfx.begin().
+//			: Must be used before gfx.begin().
 //
 
 void gfx.setJPEGoutputBufferDimension(w, h), void; // Sets the output buffer size for JPEG decoding.
 // Syntax	: gfx.setJPEGinputBufferSize(w, h);
 // Usage	: gfx.setJPEGinputBufferSize(1280, 1280);
 // Notes 	: Sets the JPEG decode output buffer to required CANVAS_BUFFER size space for larger JPEG images used on the CANVAS_BUFFER.
-//          	: Must be used before gfx.begin().
+//			: Must be used before gfx.begin().
 //
 
-MJPEGvideoTimingReset()
 void gfx.MJPEGvideoTimingReset(), void; // Resets all MJPEG video timing in between frames.
 // Syntax	: gfx.MJPEGvideoTimingReset();
 // Usage	: gfx.MJPEGvideoTimingReset();
@@ -607,91 +605,93 @@ void gfx.MJPEGkeepAspectRatio(kasp), void; // Enables Aspect ratio preservation 
 // Syntax	: gfx.MJPEGkeepAspectRatio(kasp);
 // Usage	: gfx.MJPEGkeepAspectRatio(true);
 // Notes 	: When set to true the PlayMJPEGnextFrame will perform rescaling to keep aspect ratio on first frame.
-//          	: The area will be cleared to BLACK and video is positioned centrally.
+//			: The area will be cleared to BLACK and video is positioned centrally.
 //
 
 void gfx.MJPEGTargetFPS(fps), void; // Sets the target frames per second for MJPEG videos.
 // Syntax	: gfx.MJPEGTargetFPS(fps);
 // Usage	: gfx.MJPEGTargetFPS(25);
 // Notes 	: The PlayMJPEGnextFrame function uses this value to keep timing as close as possibe to target.
-//          	: Can be used while video is in play. if more than 10 skipped frames is detected, target FPS will be automatically reduced.
+//			: Can be used while video is in play. if more than 10 skipped frames is detected, target FPS will be automatically reduced.
 //
 
 int64_t gfx.PlayMJPEGnextFrame(), int64_t; // Displays next MJPEG video frame and returns frame number
 // Syntax	: gfx.PlayMJPEGnextFrame();
 // Usage	: gfx.PlayMJPEGnextFrame();
-// Notes 	: Displays the next MJPEG video frame using parameters set when MJPEG was opened. 
-//          	: The function will automatically adjust timing to try to keep the traget FPS.
+// Notes 	: Displays the next MJPEG video frame using parameters set when MJPEG was opened.
+//			: The function will automatically adjust timing to try to keep the traget FPS.
+//			: Returns a negative value on end or error: MJPEG_FILE_END, MJPEG_STREAM_LOST,
+//			: MJPEG_SIZE_EXCEEDS_BUFFER or MJPEG_INPUT_SIZE_TOO_BIG.
 //
 
-void gfx.OpenMJPEGvideoFile(fname, x, y, TargetFPS, altw, alth, loop), void; // Opens an MJEPG video file stored on uSD with scaled output.
-// Syntax	: gfx.OpenMJPEGvideoFile(fname, x, y, TargetFPS, altw, alth, loop);
-// Usage	: gfx.OpenMJPEGvideoFile("MyVideo.mjpeg", 0, 0, 25, 640, 480, false);
-// Notes 	: Opens an MJPEG video file and sets parameters for scaled playback.
-//
-
-void gfx.OpenMJPEGvideoArray(array, arraySize, x, y, TargetFPS, altw, alth, loop), void; // Opens an MJEPG video file stored in Flash or PSRAM with scaled output.
+bool gfx.OpenMJPEGvideoArray(array, arraySize, x, y, TargetFPS, [altw, alth, loop]), bool; // Opens an MJEPG video file stored in Flash or PSRAM with scaled output.
 // Syntax	: gfx.OpenMJPEGvideoArray(array, arraySize, x, y, TargetFPS, altw, alth, loop);
 // Usage	: gfx.OpenMJPEGvideoArray(MyVideoArray, MyVideoArray_size, 0, 0, 25, 640, 480, false);
 // Notes 	: Opens an MJPEG video array from Flash or PSRAM and sets parameters for scaled playback.
+//			: altw and alth default to -1 (no scaling), loop defaults to false.
+//			: If loop is true, playback restarts from the start of the array when it ends.
+//			: Returns false if array is NULL or arraySize is 0.
 //
 
-void gfx.OpenMJPEGvideoStream(Sname, x, y, altw, alth), void; // Opens an MJEPG video stream URL.
-// Syntax	: gfx.OpenMJPEGvideoStream(Sname, x, y, altw, alth);
-// Usage	: gfx.OpenMJPEGvideoStream("http....port...", 0, 0, 640, 480);
-// Notes 	: Opens an MJPEG video Stream using MJPEG video stream URL.
+bool gfx.OpenMJPEGvideoStream(stream, x, y, [altw, alth, TargetFPS, loop, rewindCb, rewindCtx]), bool; // Opens an MJPEG video from any Stream (File, WiFiClient, etc).
+// Syntax	: gfx.OpenMJPEGvideoStream(stream, x, y, altw, alth, TargetFPS, loop, rewindCb, rewindCtx);
+// Usage	: gfx.OpenMJPEGvideoStream(&client, 0, 0, 640, 480);
+// Usage	: gfx.OpenMJPEGvideoStream(&videoFile, 0, 0, 640, 480, 25, true, rewindFile, &videoFile);
+// Notes 	: Opens an MJPEG video from a pointer to a Stream and sets parameters for scaled playback.
+//			: altw and alth default to -1 (no scaling).
+//			: TargetFPS <= 0 (default) treats the source as a live stream: frames are shown as they arrive and
+//			: PlayMJPEGnextFrame returns MJPEG_STREAM_LOST if no data arrives for 3 seconds.
+//			: TargetFPS > 0 treats the source as a file: playback is paced to TargetFPS and
+//			: PlayMJPEGnextFrame returns MJPEG_FILE_END at the end.
+//			: For a file to loop, set loop to true and pass rewindCb, a void function(void* ctx) that moves the
+//			: Stream back to the start, e.g. ((File*)ctx)->seek(0). rewindCtx is passed to it and can be nullptr.
+//			: The Stream must stay open until CloseMJPEGvideo is called. CloseMJPEGvideo does not close it.
+//			: Replaces OpenMJPEGvideoFile: open the File and pass its address.
+//			: Returns false if stream is NULL.
 //
-
 
 void gfx.CloseMJPEGvideo(), void; // Closes previously opened MJPEG video
 // Syntax	: gfx.CloseMJPEGvideo();
 // Usage	: gfx.CloseMJPEGvideo();
-// Notes 	: Closes previously opened MJPEG video. 
-//
-
-bool gfx.OpenMJPEGvideoFile(filename, x, y, TargetFPS, loop), bool; // Opens MJPEG video file and sets playback parameters.
-// Syntax	: gfx.Open4dGFX(filename, x, y, TargetFPS, loop);
-// Usage	: gfx.Open4dGFX("VideoJPEG.mjpeg", 0, 0, 25, true);
-// Notes 	: Opens MJPEG video file and sets position, target FPS, and whether auto restarts.
-// Notes 	: Returns true if successfully opened.
+// Notes 	: Closes previously opened MJPEG video.
 //
 
 uint32_t gfx.PlayMJPEGnextFrame(), uint32_t; // Plays the next frame of an opened MJPEG file.
 // Syntax	: gfx.PlayMJPEGnextFrame();
 // Usage	: gfx.PlayMJPEGnextFrame();
 // Notes 	: Plays next MJPEG frame.
-// Notes 	: Playback speed depends on size and MJPEG quality settings.
+//			: Playback speed depends on size and MJPEG quality settings.
 //
 
 void gfx.Open4dGFX(filename), void; // Opens 4D DAT file for parsing and GCI file for read using filename without extension.
 // Syntax	: gfx.Open4dGFX(filename);
 // Usage	: gfx.Open4dGFX("sample");
-//      	: gfx.Open4dGFX("sample.gcj");
+//			: gfx.Open4dGFX("sample.gcj");
 // Notes 	: Opens 4D DAT file for parsing and GCI file or a gcj (.gcj) for read using filename without extension.
-//          : JPEG gci's (gcj) can be used by using  filename with extension 'gcj'
+//			: JPEG gci's (gcj) can be used by using  filename with extension 'gcj'
 //
 
 void gfx.Open4dGFX(DATa, DATlen, GCIa, GCIlen), void; // Loads a 4D DAT array and GCI DATA array for reading 4D widgets
 // Syntax	: gfx.Open4dGFX(DATa, DATlen, GCIa, GCIlen);
 // Usage	: gfx.Open4dGFX(project_dat, project_dat_size, project_gci, project_gci_size);
-//      	: gfx.Open4dGFX(project_JPEG);
+//			: gfx.Open4dGFX(project_JPEG);
 // Notes 	: Loads a 4D DAT array and GCI DATA array for reading 4D widgets
-//       	: Loads a 4D JPEG array for reading 4D widgets when just single array parameter uesed
+//			: Loads a 4D JPEG array for reading 4D widgets when just single array parameter uesed
 //
 
 void gfx.Open4dGFX(JPEGa, FLsize), void; // Loads a 4D jpeg array for reading 4D widgets
 // Syntax	: gfx.Open4dGFX(DATa, DATlen, GCIa, GCIlen);
 // Usage	: gfx.Open4dGFX(project_dat, project_dat_size, project_gci, project_gci_size);
-//      	: gfx.Open4dGFX(project_JPEG, project_JPEG_size);
+//			: gfx.Open4dGFX(project_JPEG, project_JPEG_size);
 // Notes 	: Loads a 4D DAT array and GCI DATA array for reading 4D widgets
-//       	: Loads a 4D JPEG array for reading 4D widgets when just single array parameter uesed
+//			: Loads a 4D JPEG array for reading 4D widgets when just single array parameter uesed
 //
 
 void gfx.Open4dGFXtoPSRAM(file4d), void; // Loads 4D DAT and GCI files into PSRAMM
 // Syntax	: gfx.Open4dGFXtoPSRAM(file4d);
 // Usage	: gfx.Open4dGFXtoPSRAM("project");
-//      	: gfx.Open4dGFXtoPSRAM("project.gcj");
-// Notes	: Loads 4D DAT and GCI files into PSRAM. Using filename with extension loads JPEG gci.
+//			: gfx.Open4dGFXtoPSRAM("project.gcj");
+// Notes 	: Loads 4D DAT and GCI files into PSRAM. Using filename with extension loads JPEG gci.
 //
 
 void gfx.Close4dGFX(), void; // Closes the DAT and GCI files opened by gfx.Open4dGFX(filename)
@@ -708,30 +708,30 @@ gfx4d_font gfx.Open4dFont(filename), gfx4d_font; // Opens a Workshop4 font (IFon
 //			: Returns a reference to the opened font and can be used with gfx.Font
 //
 
-void gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY, [, altX, altY]), void; Draw image with scaling, rotate and mirror from frame buffer fb
+void gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY, [, altX, altY]), void; // Draw image with scaling, rotate and mirror from frame buffer fb
 // Syntax	: gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY);
 //			: gfx.DrawFrameBufferAreaScaleRotate(fb, fx, fy, fw, fh, deg, scW, scH, mirX, mirY, altx, alty);
 // Usage	: gfx.DrawFrameBufferAreaScaleRotate(2, 0, 0, 100, 50, 180, 100, 50, true, true);
-// 			: gfx.DrawFrameBufferAreaScaleRotate(2, 0, 0, 90, 90, 90, 90, 90, true, true, 90, 0);
-// Notes	: Draw a rotated, scaled image from frame buffer fb using scW - scaled width and scH scaled Height and angle rotation.
+//			: gfx.DrawFrameBufferAreaScaleRotate(2, 0, 0, 90, 90, 90, 90, 90, true, true, 90, 0);
+// Notes 	: Draw a rotated, scaled image from frame buffer fb using scW - scaled width and scH scaled Height and angle rotation.
 //			: Mirror can be enabled with setting mirX and mirY to true for x and y mirror.
 //			: Image location at currently specified position with altx, alty
 //
 
-void gfx.DrawJPEGinFile(tfile, tpos, tfsize, x, y, forceSoft, altw, alth), void; Draw a JPEG image embedded in an opened file.
+void gfx.DrawJPEGinFile(tfile, tpos, tfsize, x, y, forceSoft, altw, alth), void; // Draw a JPEG image embedded in an opened file.
 // Syntax	: gfx.DrawFrameBufferAreaScaleRotate(DrawJPEGinFile(tfile, tpos, tfsize, x, y, forceSoft, altw, alth));
 // Usage	: gfx.DrawFrameBufferAreaScaleRotate(myFile, 7884, 81920, 0, 0, true, 800, 800);
-// Notes	: Draw a JPEG image embedded in an opened file.
+// Notes 	: Draw a JPEG image embedded in an opened file.
 //			: Can also be an opened file containing just a single JPEG at position 0 and size of file.
 //
 
-void gfx.UserImageAsRoundRect(ui, radius){, void; // Draw a single frame GCI widget as Rounded Rectangle
+void gfx.UserImageAsRoundRect(ui, radius), void; // Draw a single frame GCI widget as Rounded Rectangle
 // Syntax	: gfx.UserImageAsRoundRect(ui, radius);
 // Usage	: gfx.UserImageAsRoundRect(iImage1, 10);
 // Notes 	: Draw a single frame GCI widget in the default location or in new location using ImageSetWord command
 //
 
-void gfx.UserImagesAsRoundRect(ui, frame, radius){, void; // Draw a UserImages GCI widget as Rounded Rectangle
+void gfx.UserImagesAsRoundRect(ui, frame, radius), void; // Draw a UserImages GCI widget as Rounded Rectangle
 // Syntax	: gfx.UserImagesAsRoundRect(ui, frame, radius);
 // Usage	: gfx.UserImagesAsRoundRect(iImage1, frame, 10);
 // Notes 	: Draw a UserImage GCI widget in the default location or in new location using ImageSetWord command
@@ -783,9 +783,9 @@ void gfx.LedDigitsDisplaySigned(newval, index, Digits, MinDigits, WidthDigit, Le
 // Usage	: gfx.LedDigitsDisplaySigned(newval, index, Digits, MinDigits, WidthDigit, LeadingBlanks, altx, alty);
 //			: gfx.LedDigitsDisplaySigned(newval, index, Digits, MinDigits, WidthDigit, LeadingBlanks);
 // Notes 	: Displays a signed or unsigned numeric value using graphics from Led or Custom Digits.
-//      	: This routine only works with all numbers and must be generated with project option 'Allow -ve Led and Custom Digits and 
-//       	: leading blanks on Custom Digits' is set to true. if it is false use gfx.LedDigitsDisplay
-//       	: x and y are optional position overrides
+//			: This routine only works with all numbers and must be generated with project option 'Allow -ve Led and Custom Digits and
+//			: leading blanks on Custom Digits' is set to true. if it is false use gfx.LedDigitsDisplay
+//			: x and y are optional position overrides
 //
 
 void gfx.LedDigitsDisplay(newval, index, Digits, MinDigits, WidthDigit, LeadingBlanks [, x, y]), void; // Display LedDigits or CustomDigits as unsigned value
@@ -794,9 +794,9 @@ void gfx.LedDigitsDisplay(newval, index, Digits, MinDigits, WidthDigit, LeadingB
 // Usage	: gfx.LedDigitsDisplay(newval, index, Digits, MinDigits, WidthDigit, LeadingBlanks, x, y);
 //			: gfx.LedDigitsDisplay(newval, index, Digits, MinDigits, WidthDigit, LeadingBlanks);
 // Notes 	: Displays a numeric value using graphics from Led or Custom Digits.
-//      	: This routine only works with unsigned numbers and must be generated with project option 'Allow -ve Led and Custom Digits and 
-//       	: leading blanks on Custom Digits' is set to false. if it is true use gfx.LedDigitsDisplaySigned
-//       	: x and y are optional position overrides
+//			: This routine only works with unsigned numbers and must be generated with project option 'Allow -ve Led and Custom Digits and
+//			: leading blanks on Custom Digits' is set to false. if it is true use gfx.LedDigitsDisplaySigned
+//			: x and y are optional position overrides
 //
 
 void gfx.PrintImage(index), void; // Print image from GCI file at 'index' at current cursor position.
@@ -951,13 +951,13 @@ void gfx.GradTriangleFilled(x0, y0, x1, y1, x2, y2, colour, ncCol, h, ypos, lev,
 void gfx.SelectDataSourceFB(fb), void; // Select the source for image data to be specified frame buffer
 // Syntax	: gfx.SelectDataSourceFB(fb);
 // Usage	: gfx.SelectDataSourceFB(3);
-// Notes	: Image data retrieved from the specified frame buffer using the drawing functions parameters
+// Notes 	: Image data retrieved from the specified frame buffer using the drawing functions parameters
 //
 
 void gfx.SelectDataSourceGCI(gcImage), void; // Select the source for image data to be specified image in a GCI file
 // Syntax	: gfx.SelectDataSourceGCI(gcImage);
 // Usage	: gfx.SelectDataSourceGCI(iImage7);
-// Notes	: Image data retrieved from the specified image in the GCI file using the drawing functions parameters
+// Notes 	: Image data retrieved from the specified image in the GCI file using the drawing functions parameters
 //			: gcImage - Index of image in the GCI
 //			: frame   - Optional, frame numbe of image set
 //
@@ -1048,8 +1048,8 @@ void gfx.gradientShapeAA(vert, ow, xPos, yPos, w, h, r1, r2, r3, r4, darken, col
 
 void gfx.AngularImageRotary(valdeg, xc, yc, sa, imageArcRange, imageCTRradius, numImages, imageList, opac1, opac2, imageMask, RRarc, selectedFrame, frameColour, frameWidth, frameGap, frameOpac), void; // Draws GCI images in a rotary carousel
 // Syntax	: gfx.AngularImageRotary(valdeg, xc, yc, sa, imageArcRange, imageCTRradius, numImages, imageList, opac1, opac2, imageMask, RRarc, selectedFrame, frameColour, frameWidth, frameGap, frameOpac);
-// Syntax	: gfx.AngularImageRotary(50, 300, 300, 90, 270, 100, 10, imageList, 255, 50, SHAPE_ROUNDED_RECTANGLE, 15, SHAPE_ROUNDED_RECTANGLE, ORANGE, 4, 2, 127);
-// Notes	: Draw a angular rotary carousel of GCI images rotated by a degree value
+// Usage	: gfx.AngularImageRotary(50, 300, 300, 90, 270, 100, 10, imageList, 255, 50, SHAPE_ROUNDED_RECTANGLE, 15, SHAPE_ROUNDED_RECTANGLE, ORANGE, 4, 2, 127);
+// Notes 	: Draw a angular rotary carousel of GCI images rotated by a degree value
 //			:   valdeg         - Value in degrees of selected rotated position
 //			:   xc             - X position of centre
 //			:   yc             - Y position of centre
@@ -1072,7 +1072,7 @@ void gfx.AngularImageRotary(valdeg, xc, yc, sa, imageArcRange, imageCTRradius, n
 void gfx.AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, fnt, labels), void; // Draw and angular scale with or without values
 // Syntax	: gfx.AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, fnt, labels);
 // Usage	: gfx.AngularScale(100, 100, 45, 315, 60, 80, 10, 75, 5, 1.5, WHITE, 10, 2, WHITE, true, 85, 0, 60, true, WHITE, 2);
-// Notes	: Draw an Angular scale with numeric values or an optional string list or without.
+// Notes 	: Draw an Angular scale with numeric values or an optional string list or without.
 //			:   x                - X position of centre
 //			:   y                - Y position of centre
 //			:   sa               - Start angle of scale
@@ -1100,7 +1100,7 @@ void gfx.AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRad
 void gfx.ArcFlare(x, y, baser, ir, sa, ea, colorfrom, colorto, roundEnds, flareSize, flareDir), void; // Draw a flare around an arc
 // Syntax	: gfx.ArcFlare(x, y, baser, ir, sa, ea, colorfrom, colorto, roundEnds, flareSize, flareDir);
 // Usage	: gfx.ArcFlare(200, 200, 100, 90, 180, 270, RED, BLACK, true, 5, FLARE_EXTERNAL);
-// Notes	: Draw a flare around an arc externally or internally
+// Notes 	: Draw a flare around an arc externally or internally
 //			:   x         - X position of centre
 //			:   y         - Y position of centre
 //			:   baser     - outside radius of arc
@@ -1117,7 +1117,7 @@ void gfx.ArcFlare(x, y, baser, ir, sa, ea, colorfrom, colorto, roundEnds, flareS
 void gfx.AngularGaugeFlare(x, y, sa, ea, gaugeRadius, gaugeThickness, colorfrom, colorto, roundEnds, flareSize, flareDir), void; // Draw a flare around an angular gauge
 // Syntax	: gfx.AngularGaugeFlare(x, y, sa, ea, gaugeRadius, gaugeThickness, colorfrom, colorto, roundEnds, flareSize, flareDir);
 // Usage	: gfx.AngularGaugeFlare(300, 300, 0, 270, 100, 80, BLUE, BLACK, true, 10, FLARE_EXTERNAL);
-// Notes	: Draw a flare around an angular gauge externally or internally
+// Notes 	: Draw a flare around an angular gauge externally or internally
 //			:   x              - X position of centre
 //			:   y              - Y position of centre
 //			:   sa             - Start angle of arc
@@ -1134,7 +1134,7 @@ void gfx.AngularGaugeFlare(x, y, sa, ea, gaugeRadius, gaugeThickness, colorfrom,
 void gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, gaugeLOcolor, gaugeHIcolor, roundEnds), void; // Draw an angular gauge
 // Syntax	: gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, gaugeLOcolor, gaugeHIcolor, roundEnds);
 // Usage	: gfx.AngularGauge(50, 250, 250, 180, 270, 0, 100, 90, 10, BLUE, RED, false);
-// Notes	: Draw an angular gauge
+// Notes 	: Draw an angular gauge
 //			:   val            - Value to be shown on gauge
 //			:   x              - X position of centre
 //			:   y              - Y position of centre
@@ -1150,7 +1150,7 @@ void gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, 
 void gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, gaugeLOcolorLO, gaugeLOcolorHI, gaugeMIDcolorLO, gaugeMIDcolorHI, gaugeHIcolorLO, gaugeHIcolorHI, midVal, hiVal, roundEnds), void; // Draw an angular gauge
 // Syntax	: gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, gaugeLOcolor, gaugeHIcolor, roundEnds);
 // Usage	: gfx.AngularGauge(50, 250, 250, 180, 270, 0, 100, 90, 10, BLUE, RED, false);
-// Notes	: Draw an angular gauge
+// Notes 	: Draw an angular gauge
 //			:   val             - Value to be shown on gauge
 //			:   x               - X position of centre
 //			:   y               - Y position of centre
@@ -1168,12 +1168,12 @@ void gfx.AngularGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, 
 //			:	hiVal			- Threshold of high range
 //			:   roundEnds       - True if arc has round ends
 //
-      
+
 void gfx.AngularTickGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, tickW, gaugeLOcolor, gaugeHIcolor, gaugeblendColor), void; // Draw an angular tick gauge
 // Syntax	: gfx.AngularTickGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickness, tickW, gaugeLOcolor, gaugeHIcolor, gaugeblendColor);
 // Usage	: gfx.AngularTickGauge(75, 400, 200, 45, 315, 0, 270, 120, 20, 4, RED, BLUE, GREEN);
-// Notes	: Draw an angular tick gauge
-// 			:   val             - Value to be shown on gauge
+// Notes 	: Draw an angular tick gauge
+//			:   val             - Value to be shown on gauge
 //			:   x               - X position of centre
 //			:   y               - Y position of centre
 //			:   sa              - Start angle of gauge
@@ -1181,7 +1181,7 @@ void gfx.AngularTickGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickne
 //			:   min             - minimum value of the gauge
 //			:   max             - maximum value of the gauge
 //			:   gaugeRadius     - internal radius of arc
-//			:   gaugeThickness  - Thickness of angular 
+//			:   gaugeThickness  - Thickness of angular
 //			:	tickW			- Thickness of ticks
 //			:   gaugeLOcolor    - Low value color of gauge
 //			:   gaugeHIcolor    - High value color of gauge
@@ -1191,7 +1191,7 @@ void gfx.AngularTickGauge(val, x, y, sa, ea, min, max, gaugeRadius, gaugeThickne
 void gfx.AngularNeedle(val, x, y, sa, ea, radius, centreRadius, minVal, maxVal, baseW, tipW, color, baseRadius, baseColor, basePivotRadius, basePivotColor, flareSize, startAlpha, endAlpha, flareDir, color2), void; // Draw and angular needle with pivot
 // Syntax	: gfx.AngularNeedle(val, x, y, sa, ea, radius, centreRadius, minVal, maxVal, baseW, tipW, color, baseRadius, baseColor, basePivotRadius, basePivotColor, flareSize, startAlpha, endAlpha, flareDir, color2);
 // Usage	: gfx.AngularNeedle(40, 280, 300, 0, 360, 100, 40, 0, 360, 15, 15, WHITE, 20, WHITE, 10, DARKGRAY, 0, 0, 0, FLARE_EXTERNAL, BLACK);
-// Notes	: Draw and angular needle with pivot
+// Notes 	: Draw and angular needle with pivot
 //			: param val       - position of needle
 //			: x               - x center position of needle
 //			: y               - y center position of needle
@@ -1217,7 +1217,7 @@ void gfx.AngularNeedle(val, x, y, sa, ea, radius, centreRadius, minVal, maxVal, 
 void gfx.AngularNeedleDouble(val, x, y, sa, ea, radius, centreRadius, midRadius, minVal, maxVal, baseW, midW, tipW, color, baseRadius, baseColor, basePivotRadius, basePivotColor), void; // Draw a 2 step needle
 // Syntax	: gfx.AngularNeedleDouble(val, x, y, sa, ea, radius, centreRadius, midRadius, minVal, maxVal, baseW, midW, tipW, color, baseRadius, baseColor, basePivotRadius, basePivotColor);
 // Usage	: gfx.AngularNeedleDouble(80, 399, 399, 45, 315, 100, 1, 65, 0, 100, 20, 24, 1, RED, 26, RED, 10, SILVER);
-// Notes	: Draw a 2 step needle
+// Notes 	: Draw a 2 step needle
 //			: val             - position of needle
 //			: x               - x center position of needle
 //			: y               - y center position of needle
@@ -1241,7 +1241,7 @@ void gfx.AngularNeedleDouble(val, x, y, sa, ea, radius, centreRadius, midRadius,
 void gfx.AngularKnob(val, x, y, sa, ea, radius, w, sizeh, minVal, maxVal, outlineSize, colorOuter, colorInner, flareSize, startAlpha, endAlpha, flareDir, color2), void; // Draw an angular knob
 // Syntax	: gfx.AngularKnob(val, x, y, sa, ea, radius, w, sizeh, minVal, maxVal, outlineSize, colorOuter, colorInner, flareSize, startAlpha, endAlpha, flareDir, color2);
 // Usage	: gfx.AngularKnob(22, 220, 220, 180, 270, 100, 20, 10, 0, 100, 4, SILVER, BLACK, 5, 100, 10, FLARE_EXTERNAL, WHITE);
-// Notes	: Draw an angular knob
+// Notes 	: Draw an angular knob
 //			: val         - position of angular knob
 //			: x           - x center position of angular knob
 //			: y           - y center position of angular knob
@@ -1263,7 +1263,7 @@ void gfx.AngularKnob(val, x, y, sa, ea, radius, w, sizeh, minVal, maxVal, outlin
 void gfx.CircleFlare(x, y, radius, flareSize, startAlpha, endAlpha, flareDir, color), void; // Draw a flare around a circle
 // Syntax	: gfx.CircleFlare(x, y, radius, flareSize, startAlpha, endAlpha, flareDir, color);
 // Usage	: gfx.CircleFlare(100, 100, 50, 12, 100, 0, FLARE_EXTERNAL, WHITE);
-// Notes	: Draw an external flare around a circle or an internal flare inside a circle
+// Notes 	: Draw an external flare around a circle or an internal flare inside a circle
 //			: x          - x center position of circle
 //			: y          - y center position of circle
 //			: radius     - radius of circle
@@ -1277,7 +1277,7 @@ void gfx.CircleFlare(x, y, radius, flareSize, startAlpha, endAlpha, flareDir, co
 void gfx.RoundRectFlare(x, y, x1, y1, r, flareSize, startAlpha, endAlpha, flareDir, color), void; // Draw a flare around a rounded rectangle
 // Syntax	: gfx.RoundRectFlare(x, y, x1, y1, r, flareSize, startAlpha, endAlpha, flareDir, color);
 // Usage	: gfx.RoundRectFlare(600, 200, 680, 660, 6, 10, 80, 10, FLARE_EXTERNAL, ORANGE);
-// Notes	: Draw a flare around a rounded rectangle internally of externally
+// Notes 	: Draw a flare around a rounded rectangle internally of externally
 //			: x          - x top left position
 //			: y          - y top left position
 //			: x1         - x bottom right position
@@ -1293,7 +1293,7 @@ void gfx.RoundRectFlare(x, y, x1, y1, r, flareSize, startAlpha, endAlpha, flareD
 void gfx.RectangleFlare(x, y, x1, y1, flareSize, startAlpha, endAlpha, flareDir, color), void; // Draw a flare around a rectangle
 // Syntax	: gfx.RectangleFlare(x, y, x1, y1, flareSize, startAlpha, endAlpha, flareDir, color);
 // Usage	: gfx.RectangleFlare(360, 840, 440, 900, 10, 50, 0, FLARE_INTERNAL, YELLOW);
-// Notes	: Draw an Internal or External flare around a rectangle.
+// Notes 	: Draw an Internal or External flare around a rectangle.
 //			: x          - x top left position
 //			: y          - y top left position
 //			: x1         - x bottom right position
@@ -1308,7 +1308,7 @@ void gfx.RectangleFlare(x, y, x1, y1, flareSize, startAlpha, endAlpha, flareDir,
 void gfx.LineAAflare(x, y, x1, y1, r, r1, flareSize, startAlpha, endAlpha, flareDir, color), void; // Draw a flare around a Line
 // Syntax	: gfx.LineAAflare(x, y, x1, y1, r, r1, flareSize, startAlpha, endAlpha, flareDir, color);
 // Usage	: gfx.LineAAflare(500, 200, 700, 300, 50, 50, 25, 100, 0, FLARE_EXTERNAL, WHITE);
-// Notes	: Draw an Internal or External flare around a Line.
+// Notes 	: Draw an Internal or External flare around a Line.
 //			: x          - x line co-ords 1
 //			: y          - y line co-ords 1
 //			: x1         - x line co-ords 2
@@ -1324,7 +1324,7 @@ void gfx.LineAAflare(x, y, x1, y1, r, r1, flareSize, startAlpha, endAlpha, flare
 void gfx.GradientRectangleFilled(x1, y1, x2, y2, colfrom, colto, Orientation), void; // Draw a gradient rectange as RGB88 dithered to RGB565
 // Syntax	: gfx.GradientRectangleFilled(x1, y1, x2, y2, colfrom, colto, Orientation);
 // Usage	: gfx.GradientRectangleFilled(0, 0, 399, 799, BLUE, RED, HORIZONTAL);
-// Notes	: Draw a gradient rectange as RGB88 dithered to RGB565 to reduce blocky gradient effect
+// Notes 	: Draw a gradient rectange as RGB88 dithered to RGB565 to reduce blocky gradient effect
 //			: x           - x top left position
 //			: y           - y top left position
 //			: x1          - x bottom right position
@@ -1393,7 +1393,6 @@ void gfx.TWcls(), void; // Clear TextWindows of characters and reset cursor.
 // Usage	: gfx.TWcls();
 // Notes 	: Clear TextWindows of characters and reset cursor.
 //
-
 
 void gfx.TWcolor(fcol [, bcol]), void; // Change TextWindow font colour 'fcol' and, optionally, TextWindow background colour 'bcol'.
 // Syntax	: gfx.TWcolor(fcol, bcol);
@@ -1587,6 +1586,7 @@ boolean gfx.SpriteAdd(pos, snum, x, y, sdata), 1; // Add a sprite into a specifi
 // Notes 	: Add a sprite into a specified position in the sprite list.
 //			: snum is the number of the sprite in the sprite data.
 //			: x and y specifies the sprites start position
+//
 
 uint16_t gfx.SpriteGetPixel(snum, xo, yo, tcolor, sdata), uint16_t; // Returns the colour of the pixel of the chosen sprite at x y position
 // Syntax	: gfx.SpriteGetPixel(snum, xo, yo, tcolor, sdata);
@@ -1616,7 +1616,7 @@ int gfx.GetSprite(snum, choice), 1; // Returns the selected sprite parameter.
 //			:    SPRITE_H           - returns height of sprite
 //			:    SPRITE_ACTIVE      - returns 1 if sprite enabled
 //			:    SPRITE_COLLIDE1    - returns number of first collided sprite
-//			:    SPRITE_COLLIDE2    - returns number of second collided sprite 
+//			:    SPRITE_COLLIDE2    - returns number of second collided sprite
 //
 
 int gfx.GetNumberSprites(), 1; // Return the total number of initialized sprites
@@ -1649,7 +1649,7 @@ void gfx.Opacity(opacity), void; // Sets whether to enable or disable font backg
 // Notes 	: Sets whether to enable or disable font background transparency
 //
 
-void gfx.BGcolour(c), void; // Set text background colour 
+void gfx.BGcolour(c), void; // Set text background colour
 // Syntax	: gfx.BGcolour(c);
 // Usage	: gfx.BGcolour(c);
 // Notes 	: Set text background colour
@@ -1777,16 +1777,16 @@ void gfx.UserCharacterBG(data, ucsize, ucx, ucy, colour, draw, bgindex), void; /
 //			: Setting draw to true will draw background and character.
 //
 
-void gfx.StoreCursPos(), void // Store cursor co-ordinates
+void gfx.StoreCursPos(), void; // Store cursor co-ordinates
 // Syntax	: gfx.StoreCursPos();
-//		: gfx.StoreCursPos();
-// Notes	: Store cursor_x, cursor_y for later restore.
+// Usage	: gfx.StoreCursPos();
+// Notes 	: Store cursor_x, cursor_y for later restore.
 //
 
-void gfx.RestoreCursPos(), void // Restore cursor co-ordinates
+void gfx.RestoreCursPos(), void; // Restore cursor co-ordinates
 // Syntax	: gfx.RestoreCursPos();
-//		: gfx.RestoreCursPos();
-// Notes	: Restore cursor_x, cursor_y previously stored.
+// Usage	: gfx.RestoreCursPos();
+// Notes 	: Restore cursor_x, cursor_y previously stored.
 //
 
 boolean gfx.CheckSD(), 1; // Check if the uSD was properly mounted during gfx.begin
@@ -1804,8 +1804,8 @@ boolean gfx.CheckDL(), 1; // Check if the last download performed was successful
 void gfx.imageShow(uisnb), void; // Show GCI image as given be index.
 // Syntax	: gfx.imageShow(uisnb);
 // Usage	: gfx.imageShow(3);
-// Notes	: Show image as given by index value.
-// 
+// Notes 	: Show image as given by index value.
+//
 
 void gfx.DrawImageFile(Fname), void; // Draw widget from GCI file
 // Syntax	: gfx.DrawImageFile(Fname);
@@ -1839,7 +1839,7 @@ void gfx.touch_Set(mode), void; // Enables or disable touch functionality
 //			: This function is only available for capacitive and resistive touch displays
 //
 
-boolean touch_Update(), 1; // Checks whether a touch event is detected
+boolean gfx.touch_Update(), 1; // Checks whether a touch event is detected
 // Syntax	: gfx.touch_Update();
 // Usage	: gfx.touch_Update();
 // Notes 	: Checks whether a touch event is detected
@@ -1900,7 +1900,7 @@ int16_t gfx.touch_GetCanvasTouched(), 1; // Returns which Canvas window is touch
 // Syntax	: gfx.touch_GetCanvasTouched();
 // Usage	: gfx.touch_GetCanvasTouched();
 // Notes 	: Returns CANVAS_BUFFER_TOUCHED if canvas buffer is touched or CANVAS_BUFFER_ARGB_TOUCHED
-//		: if canvas buffer argb is touched.
+//			: if canvas buffer argb is touched.
 //
 
 void gfx.imageTouchEnable(gcinum, en [, type]), void; // Enable or disable touch for the specified GCI widget
@@ -2141,31 +2141,31 @@ void gfx.WriteToFrameBuffer(offset, data, len), void; // Writes 8bit or 16bit co
 void gfx.FlushArea(x1, x2, y1, y2, xpos), void; // Flushes display area
 // Syntax	: gfx.FlushArea(x1, x2, y1, y2, xpos);
 // Usage	: gfx.FlushArea(10, 100, 10, 100, -1);
-// Notes	: xpos is set to -1 for normal use or set to a value to refresh one pixel at xpos position.
+// Notes 	: xpos is set to -1 for normal use or set to a value to refresh one pixel at xpos position.
 //
 
 void gfx.PPAflushArea(srcBuff, srcW, srcH, x, y, bswap, fmt24), void; // Flushes LVGL buffer to display area
 // Syntax	: gfx.FlushArea(srcBuff, srcW, srcH, x, y, bswap, fmt24);
 // Usage	: gfx.FlushArea(lvglBuf, lvglWidth, lvglHeight, lvglX, lvglY, true, false);
-// Notes	: Can be used out of LVGL for sending image data to display.
+// Notes 	: Can be used out of LVGL for sending image data to display.
 //
 
-void gfx.SetMaxWidgets(mw), void // Sets the maximum widget allocation for GCI widgets
+void gfx.SetMaxWidgets(mw), void; // Sets the maximum widget allocation for GCI widgets
 // Syntax	: gfx.SetMaxWidgets(mw);
 // Usage	: gfx.SetMaxWidgets(200);
-// Notes	: Only necessary if user code expects to change GCI / DAT in code.
+// Notes 	: Only necessary if user code expects to change GCI / DAT in code.
 //
 
-void gfx.SetMaxJPEGWidgets(mw), void // Sets the maximum JPEG widget allocation for GCJ widgets
+void gfx.SetMaxJPEGWidgets(mw), void; // Sets the maximum JPEG widget allocation for GCJ widgets
 // Syntax	: gfx.SetMaxJPEGWidgets(mw);
 // Usage	: gfx.SetMaxJPEGWidgets(200);
-// Notes	: Only necessary if user code expects to change GCJ in code.
+// Notes 	: Only necessary if user code expects to change GCJ in code.
 //
 
 int gfx.StartAnim(bgColor [, buildBuff], builtBuff, x1, y1, x2, y2), 1; // Sets frame buffer use for building widgets in layers
 // Syntax	: gfx.StartAnim(animIndex, bgColor, builtBuff, x1, y1, x2, y2);
 // Usage	: gfx.StartAnim(0, BLACK, 1, 100, 100, 249, 249);
-// Notes	: Sets frame buffer use for building widgets in layers. Can be a simple widget based on a defined area with background colour or complex with background image
+// Notes 	: Sets frame buffer use for building widgets in layers. Can be a simple widget based on a defined area with background colour or complex with background image
 //			: bgColor        - RGB565 color of erase rectangle before build, can also be source for background image
 //			: buildBuff      - framebuffer to store background image from above
 //			: builtBuff      - framebuffer that widget layers are built in
@@ -2178,31 +2178,31 @@ void gfx.ContAnim(animIndex), void; // Retrieves framebuffer info and sets frame
 // Usage	: gfx.ContAnim(1);
 //			: gfx.AngularTickGauge(75, 400, 200, 45, 315, 0, 270, 120, 20, 4, RED, BLUE, GREEN);
 //			: gfx.ShowAnim(1);
-// Notes	: Retrieves framebuffer info and sets framebuffers from previously stored by index StartAnim.
+// Notes 	: Retrieves framebuffer info and sets framebuffers from previously stored by index StartAnim.
 //			: animIndex - Index set in gfx.StartAnim
 //
 
 void gfx.ShowAnim(animIndex), void; // Show anim on main display frame buffer after layers have been built
 // Syntax	: gfx.ShowAnim(animIndex);
 // Usage	: gfx.ShowAnim(1);
-// Notes	: Show anim on main display frame buffer after layers have been built.
+// Notes 	: Show anim on main display frame buffer after layers have been built.
 //
 
 bool gfx.PointWithinRectangle(x, y, area), 1; // Returns true if x & y are within the area specified by area array
 // Syntax	: gfx.PointWithinRectangle(x, y, area);
 // Usage	: gfx.PointWithinRectangle(100, 100, touched_area);
-// Notes	: area array = [x1, y1, x2, y2] A true is returned if x & y are within the area boundary else false.
+// Notes 	: area array = [x1, y1, x2, y2] A true is returned if x & y are within the area boundary else false.
 //
 
 void gfx.SpeakerVolume(v), void; // Adjust the volume of the audio codec
 // Syntax	: gfx.SpeakerVolume(v);
 // Usage	: gfx.SpeakerVolume(78);
-// Notes	: Adjust the volume of the audio codec, 0 to 100
+// Notes 	: Adjust the volume of the audio codec, 0 to 100
 //			: v - Volume, 0 to 100
 //
 
 void gfx.AudioInit(), void; // Initialize audio codec
 // Syntax	: gfx.AudioInit();
 // Usage	: gfx.AudioInit();
-// Notes	: Initialize audio codec.
+// Notes 	: Initialize audio codec.
 //
