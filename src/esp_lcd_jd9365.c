@@ -1,7 +1,13 @@
 /*
  * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileContributor: 2026 4D Systems Pty Ltd
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified from espressif/esp-iot-solution esp_lcd_jd9365 v1.0.1:
+ * - support Arduino ESP32 core 4.x (rgb_ele_order) alongside 3.x (color_space)
+ * - check del() return value before releasing the reset GPIO (from upstream c8c4726501)
+ * - add panel_jd9365_swap()
  */
 
 #include "soc/soc_caps.h"

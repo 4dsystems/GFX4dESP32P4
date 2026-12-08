@@ -1,7 +1,12 @@
 /*
  * SPDX-FileCopyrightText: 2024 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileContributor: 2026 4D Systems Pty Ltd
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified from espressif/esp-iot-solution esp_lcd_jd9365 v1.0.1:
+ * - declare panel_jd9365_swap()
+ * - close the SOC_MIPI_DSI_SUPPORTED guard after the extern "C" block
  */
 
 #pragma once
