@@ -2,9 +2,14 @@
  * SPDX-FileCopyrightText: 2023-2024 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * Modified: compiled only for ESP-IDF < 6.0 (Arduino ESP32 core 3.x)
  */
 
 #pragma once
+
+#include "esp_idf_version.h"
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
 
 #include "esp_err.h"
 #include "hal/color_types.h"
@@ -88,3 +93,5 @@ typedef bool (*esp_async_fbcpy_event_callback_t)(esp_async_fbcpy_handle_t mcp, e
  */
 esp_err_t esp_async_fbcpy(esp_async_fbcpy_handle_t mcp, esp_async_fbcpy_trans_desc_t* transaction,
                           esp_async_fbcpy_event_callback_t memcpy_done_cb, void *cb_args);
+
+#endif // ESP_IDF_VERSION < 6.0.0
