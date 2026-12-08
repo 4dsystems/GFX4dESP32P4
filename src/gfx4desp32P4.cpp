@@ -39,7 +39,6 @@ SdFat& gfx4desp32P4::getSdFatInstance() { return uSD; }
 #include "SD_MMC.h"   
 #endif
 #endif
-#include "esp_async_fbcpy.h"
 
 #define MAX_TXT_BUF_SIZE        8192
 char __printf_buf[MAX_TXT_BUF_SIZE + 1];
@@ -130,11 +129,6 @@ void gfx4desp32P4::begin(int pval, bool backLightStartOn) {
 	}
 	JPEGsoftInpBuffSize = 512*1024;
 	JPEGinp = (uint8_t*)heap_caps_aligned_alloc(64, JPEGsoftInpBuffSize, MALLOC_CAP_DMA | MALLOC_CAP_SPIRAM);
-	
-	config = ASYNC_MEMCPY_DEFAULT_CONFIG();
-	config.backlog = 64;
-    config.flags = 0;
-	esp_async_memcpy_install_gdma_axi(&config, &driver); // install driver with default DMA engine
 }
 
 bool gfx4desp32P4::uSDchange(){
@@ -151,7 +145,8 @@ bool gfx4desp32P4::uSDchange(){
 }
 
 void gfx4desp32P4::MemCopy(void* to, void* from, uint32_t len){
-	esp_async_memcpy(driver, to, from, len, NULL, NULL);
+	//esp_async_memcpy(driver, to, from, len, NULL, NULL);
+	memcpy(to, from, len);
 }
 
 /****************************************************************************/

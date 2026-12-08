@@ -31,8 +31,6 @@
 #include "driver/jpeg_decode.h"
 #include "jpeg_decoder.h"
 
-#include "esp_async_memcpy.h"
-
 #include "rom/cache.h"
 
 #define USE_SDMMC_FILE_SYSTEM
@@ -1445,8 +1443,6 @@ public:
 	uint16_t JPEGiSize[2];
 	bool WidgetAlloc;
 	bool jpegWidgetFramesAlloc;
-	async_memcpy_config_t config;
-    async_memcpy_handle_t driver = NULL;
 	int64_t _videoWaitTime;
 	int64_t _videoTofset;
 	int _canvasTouched;

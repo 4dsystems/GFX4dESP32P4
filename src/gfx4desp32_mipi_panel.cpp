@@ -331,17 +331,7 @@ void gfx4desp32_mipi_panel::__begin() {
         Wire.begin(7, 8, 400000);
         I2CInit = true;
     }
-    DisplayType = DISP_INTERFACE_MIPI;	
-	//const uint32_t PSRAM_ALIGN = cache_hal_get_cache_line_size(CACHE_LL_LEVEL_EXT_MEM, CACHE_TYPE_DATA);
-    //const uint32_t INTRAM_ALIGN = PSRAM_ALIGN;
-	//config = ASYNC_MEMCPY_DEFAULT_CONFIG();
-	config.backlog = 8;
-    //config.dma_burst_size = 1024;
-	//config.sram_trans_align = 16;
-    //config.psram_trans_align = 16;
-    //config.flags = 0;
-	//esp_async_memcpy_install_gdma_axi(&config, &driver); // install driver with default DMA engine
-	//esp_async_fbcpy_install(&configfbcpy, &driverfbcpy);
+    DisplayType = DISP_INTERFACE_MIPI;
 }
 
 /****************************************************************************/
