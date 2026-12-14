@@ -9406,72 +9406,24 @@ void gfx4desp32P4::AngularImageRotary(int valdeg, int xc, int yc, int sa, int im
 */
 /****************************************************************************/
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, const uint8_t* fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt, true);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, uint8_t fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, gfx4d_font fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters(); 
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, String* labels){
@@ -9480,10 +9432,6 @@ void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tic
   sa += 180;
   int tm = ticksMajor;
   if (tm == 0) tm = 1;
-  uint16_t tcol = textcolor;
-  uint16_t tbcol = textbgcolor;
-  StoreCursPos();
-  bool twr = wrap;
   wrap = false;
   int dir = 0;
   int labCount = 0; 
@@ -9542,9 +9490,6 @@ void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tic
     tpos += tickGap;
   }
   if (needsEndWrite) EndWrite();
-  TextColor(tcol, tbcol);
-  RestoreCursPos();
-  wrap = twr;
   if (sen) ScrollEnable(true);
 }
 
@@ -10930,3 +10875,70 @@ void gfx4desp32P4::MergeFrameBuffersPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t f
 	if (colorFMT24) opFMT = 1;
 	ppaAccelerator.blend(pto, sfb_hres, sfb_vres, ppx, ppy, ppw, pph, pto2, st_hres, st_vres, ttx, tty, ttw, tth, tpto, _translated[TRANS_W], _translated[TRANS_H], false, _translated[TRANS_X], _translated[TRANS_Y], colorFMT24, setARGB, opFMT);
 }
+
+void gfx4desp32P4::storeTextParameters(){
+	tempf = fno;
+	if (fno == 0){
+		tempfuSD = gciFont;
+	}
+	if (fno == -1){
+		tempfarray = fontPtr;
+		tempfCompressed = fntCmprs;
+	}
+	tempFGcolor = textcolor;
+	tempBGcolor = textbgcolor;
+	tempCurX = cursor_x;
+	tempCurY = cursor_y;
+	tempWrap = wrap;
+}
+
+void gfx4desp32P4::restoreTextParameters(){
+	if (tempf == 1 || tempf == 2){
+	    Font(tempf);
+	}
+	if (tempf == 0){
+		Font(tempfuSD);
+	}
+	if (tempf == -1){
+		Font(tempfarray, tempfCompressed);
+	}
+	TextColor(tempFGcolor, tempBGcolor);
+	MoveTo(tempCurX, tempCurY);
+	wrap = tempWrap;
+}
+
+void gfx4desp32P4::MergeFrameBufferAreasPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int x, int y, int ww, int hh, int alph) {
+    if (x < 0) { ww += x; x = 0; }
+    if (y < 0) { hh += y; y = 0; }
+    if (x + ww > st_hres) ww = st_hres - x;
+    if (y + hh > st_vres) hh = st_vres - y;
+    if (ww <= 0 || hh <= 0) return;
+	ppaAccelerator.setTransAlpha(BLACK, true, alph, alph != 255);
+	int sfb_hres = st_hres; int sfb_vres = st_vres;
+	if (fbfrom1 >= CANVAS_BUFFER && fbfrom1 < CANVAS_BUFFER_ARGB){
+		sfb_hres = altst_hres; sfb_vres = altst_vres;
+	}
+	int ttx, tty, ttw, tth;
+	int ppx, ppy, ppw, pph;
+	int w = width; int h = height;
+	int opFMT = 0;
+	bool setARGB = false;
+	uint16_t* tpto = (uint16_t*)SelectFB(fbto);
+	uint16_t* pto2 = (uint16_t*)SelectFB(fbfrom2);
+	uint16_t* pto = (uint16_t*)SelectFB(fbfrom1);
+	if (fbfrom2 == CANVAS_BUFFER_ARGB) setARGB = true;
+	TranslateCoords(x, y, ww, hh, 0, fbfrom1);
+	ppx = _translated[TRANS_X];
+	ppy = _translated[TRANS_Y];
+	ppw = _translated[TRANS_W];
+	pph = _translated[TRANS_H];
+	TranslateCoords(x, y, ww, hh, 0, fbfrom2);
+	ttx = _translated[TRANS_X];
+	tty = _translated[TRANS_Y];
+	ttw = _translated[TRANS_W];
+	tth = _translated[TRANS_H];
+	TranslateCoords(x, y, ww, hh, 0, fbto);
+	if (colorFMT24) opFMT = 1;
+	ppaAccelerator.blend(pto, sfb_hres, sfb_vres, ppx, ppy, ppw, pph, pto2, st_hres, st_vres, ttx, tty, ttw, tth, tpto, _translated[TRANS_W], _translated[TRANS_H], false, _translated[TRANS_X], _translated[TRANS_Y], colorFMT24, setARGB, opFMT);
+}
+

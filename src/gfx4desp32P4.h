@@ -588,6 +588,17 @@ private:
     bool fntCmprsBkup;
     int8_t fnoBkup;
 	float deg2rad = 0.0174532925;
+	
+	// text parameter backups
+	int8_t tempf;
+	const uint8_t* tempfarray;
+	gfx4d_font tempfuSD;
+	bool tempfCompressed;
+	uint16_t tempFGcolor;
+	uint16_t tempBGcolor;
+	int16_t tempCurX;
+	int16_t tempCurY;
+	bool tempWrap;
 
 protected:
 
@@ -815,6 +826,7 @@ public:
     virtual void MergeFrameBuffers(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, uint16_t transColor) = 0;
     virtual void MergeFrameBuffers(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, uint8_t fbfrom3, uint16_t transColor, uint16_t transColor1) = 0;
     void MergeFrameBuffersPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int alph);
+	void MergeFrameBufferAreasPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int x, int y, int ww, int hh, int alph);
 	virtual void drawBitmap(int x1, int y1, int x2, int y2, uint16_t* c_data) = 0;
     virtual void CopyFrameBuffer(uint8_t fbto, uint8_t fbfrom1) = 0;
     virtual void CopyFrameBufferLine(int16_t x, int16_t y, int16_t w, int fb) = 0;
@@ -1226,6 +1238,8 @@ public:
 	uint16_t getLastJPEGwidth(void);
 	uint16_t getLastJPEGheight(void);
 	uint16_t getLastJPEGpaddingWidth(void);
+	void storeTextParameters();
+	void restoreTextParameters();
     uint8_t GFX4dESP32_RED;
     uint8_t GFX4dESP32_BLUE;
     uint8_t GFX4dESP32_GREEN;
