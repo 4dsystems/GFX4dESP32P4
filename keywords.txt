@@ -18,6 +18,7 @@ gfx4desp32_ESP32P4_90CT_CLB	KEYWORD1
 gfx4desp32_ESP32P4_101	KEYWORD1
 gfx4desp32_ESP32P4_101CT	KEYWORD1
 gfx4desp32_ESP32P4_101CT_CLB	KEYWORD1
+TextWindowX	KEYWORD1
 
 #######################################
 #	Methods	and	Functions	(KEYWORD2)
@@ -37,7 +38,9 @@ AngularScale	KEYWORD2
 AngularTickGauge	KEYWORD2
 AudioInit	KEYWORD2
 BacklightOn	KEYWORD2
+backspace	KEYWORD2
 begin	KEYWORD2
+beginInput	KEYWORD2
 BGcolour	KEYWORD2
 Button	KEYWORD2
 ButtonActive	KEYWORD2
@@ -56,14 +59,19 @@ CircleAA	KEYWORD2
 CircleFilled	KEYWORD2
 CircleFilledAA	KEYWORD2
 CircleFlare	KEYWORD2
+clear	KEYWORD2
+clearCommandBuffer	KEYWORD2
+clearCommandHistory	KEYWORD2
 Clipping	KEYWORD2
 ClipWindow	KEYWORD2
 Cls	KEYWORD2
 ColorFromTo	KEYWORD2
+commandAvailable	KEYWORD2
 ContAnim	KEYWORD2
 Contrast	KEYWORD2
 CopyFrameBufferLine	KEYWORD2
 CopyImageLine	KEYWORD2
+create	KEYWORD2
 DecodeKeypad	KEYWORD2
 DeleteButton	KEYWORD2
 DeleteButtonBG	KEYWORD2
@@ -128,14 +136,17 @@ ImageTouchedAuto	KEYWORD2
 imageTouchEnable	KEYWORD2
 imageTouchEnableRange	KEYWORD2
 Invert	KEYWORD2
+keyIn	KEYWORD2
 KeypadStatus	KEYWORD2
 LedDigitsDisplay	KEYWORD2
 LedDigitsDisplaySigned	KEYWORD2
 Line	KEYWORD2
 LineAA	KEYWORD2
 LineAAflare	KEYWORD2
+MergeFrameBufferAreasPPA	KEYWORD2
 MergeFrameBuffers	KEYWORD2
 MoveTo	KEYWORD2
+MoveToXY	KEYWORD2
 Opacity	KEYWORD2
 Open4dFont	KEYWORD2
 Open4dGFX	KEYWORD2
@@ -149,6 +160,7 @@ PanelRecessed	KEYWORD2
 PinMode	KEYWORD2
 PointWithinRectangle	KEYWORD2
 PointWithinTriangle	KEYWORD2
+printAt	KEYWORD2
 PrintImage	KEYWORD2
 PrintImageFile	KEYWORD2
 PrintImageFromFrameBuffer	KEYWORD2
@@ -164,6 +176,7 @@ putstrCenteredXY	KEYWORD2
 putstrScrolledXYW	KEYWORD2
 putstrXY	KEYWORD2
 ReadCommand	KEYWORD2
+readCommand	KEYWORD2
 ReadImagePixel	KEYWORD2
 ReadLine	KEYWORD2
 ReadPixel	KEYWORD2
@@ -173,7 +186,9 @@ RectangleFilled	KEYWORD2
 RectangleFilledX	KEYWORD2
 RectangleFlare	KEYWORD2
 ResetKeypad	KEYWORD2
+restore	KEYWORD2
 RestoreCursPos	KEYWORD2
+restoreTextParameters	KEYWORD2
 RGBto565	KEYWORD2
 RollingCounter	KEYWORD2
 RollingDigit	KEYWORD2
@@ -188,6 +203,12 @@ Scroll	KEYWORD2
 ScrollEnable	KEYWORD2
 SelectDataSourceGCI	KEYWORD2
 SelectDataSourceFB	KEYWORD2
+setAutoScroll	KEYWORD2
+setBackgroundColor	KEYWORD2
+setColors	KEYWORD2
+setCursorBlinkRate	KEYWORD2
+setCursorEnabled	KEYWORD2
+setFont	KEYWORD2
 SetGRAM	KEYWORD2
 setGRAM	KEYWORD2
 SetMaxNumberSprites	KEYWORD2
@@ -197,6 +218,9 @@ setScrollArea	KEYWORD2
 setScrollBlankingColor	KEYWORD2
 setScrollDirection	KEYWORD2
 SetSprite	KEYWORD2
+setTextColor	KEYWORD2
+setTransparentText	KEYWORD2
+setWordWrap	KEYWORD2
 ShowAnim	KEYWORD2
 Slider	KEYWORD2
 SmoothScrollSpeed	KEYWORD2
@@ -213,6 +237,7 @@ SpriteUseFrameBufferBackground	KEYWORD2
 StartAnim	KEYWORD2
 StartWrite	KEYWORD2
 StoreCursPos	KEYWORD2
+storeTextParameters	KEYWORD2
 strWidth	KEYWORD2
 TextColor	KEYWORD2
 TextCursorXYfromScrollWindow	KEYWORD2
@@ -235,6 +260,7 @@ touch_Update	KEYWORD2
 touchCalibration	KEYWORD2
 Transparency	KEYWORD2
 TransparentColor	KEYWORD2
+transparentText	KEYWORD2
 Triangle	KEYWORD2
 TriangleAA	KEYWORD2
 TriangleFilled	KEYWORD2
@@ -248,6 +274,7 @@ TWprintAt	KEYWORD2
 TWprintln	KEYWORD2
 TWtextcolor	KEYWORD2
 TWwrite	KEYWORD2
+updateCursor	KEYWORD2
 UpdateSprites	KEYWORD2
 UserCharacter	KEYWORD2
 UserCharacterBG	KEYWORD2

@@ -269,6 +269,22 @@ void gfx.MergeFrameBuffers(fbto, fbfrom1, fbfrom2, fbfrom3, transColor, transCol
 //			: Using this function without first writing to a frame buffer will cause issue
 //
 
+void gfx.MergeFrameBuffersPPA(fbto, fbfrom1, fbfrom2, alph), void; // Merge 2 frame buffers and send to specified frame buffer.
+// Syntax	: gfx.MergeFrameBuffersPPA(fbto, fbfrom1, fbfrom2, alph);
+// Usage	: gfx.MergeFrameBuffersPPA(fbto, fbfrom1, fbfrom2, alph);
+// Notes 	: Merge 2 frame buffers and send to specified frame buffer.
+//			: Using this function without first writing to a frame buffer will cause issue
+//			: Image data in fbfrom2 frame buffer that has black pixels will not be blended.
+//
+
+void gfx.MergeFrameBufferAreasPPA(fbto, fbfrom1, fbfrom2, x, y, ww, hh, alph), void; // Merge 2 frame buffer areas and send to specified frame buffer.
+// Syntax	: gfx.MergeFrameBufferAreasPPA(fbto, fbfrom1, fbfrom2, x, y, ww, hh, alph);
+// Usage	: gfx.MergeFrameBufferAreasPPA(0, 1, 2, 10, 10, 110, 110, 127);
+// Notes 	: Merge 2 frame buffer areas and send to specified frame buffer.
+//			: Using this function without first writing to a frame buffer will cause issue
+//			: Image data in fbfrom2 frame buffer that has black pixels will not be blended.
+//
+
 void gfx.Cls([colour]), void; // Clears the screen with the specified colour or BLACK if no colour is specified
 // Syntax	: gfx.Cls(colour);
 //			: gfx.Cls();
@@ -2205,4 +2221,19 @@ void gfx.AudioInit(), void; // Initialize audio codec
 // Syntax	: gfx.AudioInit();
 // Usage	: gfx.AudioInit();
 // Notes 	: Initialize audio codec.
+//
+
+void gfx.storeTextParameters(), void; // Saves the current font, text colours, cursor position and text wrap setting.
+// Syntax	: gfx.storeTextParameters();
+// Usage	: gfx.storeTextParameters();
+// Notes 	: Saves the current font, text colour, background colour, cursor position and text wrap setting
+//			: so they can be restored later with gfx.restoreTextParameters();
+//			: Only one set of parameters is kept; calling it again overwrites the previous one.
+//
+
+void gfx.restoreTextParameters(), void; // Restores the text parameters saved by gfx.storeTextParameters().
+// Syntax	: gfx.restoreTextParameters();
+// Usage	: gfx.restoreTextParameters();
+// Notes 	: Restores the font, text colour, background colour, cursor position and text wrap setting
+//			: saved by the last call to gfx.storeTextParameters();
 //
