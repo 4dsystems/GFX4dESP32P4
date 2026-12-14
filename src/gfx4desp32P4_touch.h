@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #ifndef __GFX4DESP32P4_TOUCH__
 #define __GFX4DESP32P4_TOUCH__
 

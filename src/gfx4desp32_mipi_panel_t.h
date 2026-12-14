@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #ifndef __GFX4D_RGB_PANEL_T__
 #define __GFX4D_RGB_PANEL_T__
 #include "gfx4desp32P4_touch.h"

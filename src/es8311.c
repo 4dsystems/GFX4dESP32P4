@@ -4,6 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+/*
+ * Modified by 4D Systems Pty Ltd: adapted from Espressif's es8311 component
+ * (esp-bsp). Changes: I2C access uses the Arduino ESP32 HAL (i2cWrite /
+ * i2cWriteReadNonStop) instead of the ESP-IDF I2C driver, the I2C port is an
+ * unsigned int, and the 20 ms vTaskDelay in es8311_init is replaced by a busy loop.
+ */
+
 #include <string.h>
 #include "es8311.h"
 #include "driver/gpio.h"

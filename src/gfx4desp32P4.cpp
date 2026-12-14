@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #include "gfx4desp32P4.h"
 #include "esp_attr.h"
 
@@ -26,6 +29,10 @@
         (!transalpha)															\
 	}
 
+static void rewindMemoryStream(void* ctx) {
+    static_cast<MemoryStream*>(ctx)->reset();
+}
+
 gfx4desp32P4::gfx4desp32P4() {}
 
 gfx4desp32P4::~gfx4desp32P4() {}
@@ -39,7 +46,6 @@ SdFat& gfx4desp32P4::getSdFatInstance() { return uSD; }
 #include "SD_MMC.h"   
 #endif
 #endif
-#include "esp_async_fbcpy.h"
 
 #define MAX_TXT_BUF_SIZE        8192
 char __printf_buf[MAX_TXT_BUF_SIZE + 1];
@@ -130,11 +136,6 @@ void gfx4desp32P4::begin(int pval, bool backLightStartOn) {
 	}
 	JPEGsoftInpBuffSize = 512*1024;
 	JPEGinp = (uint8_t*)heap_caps_aligned_alloc(64, JPEGsoftInpBuffSize, MALLOC_CAP_DMA | MALLOC_CAP_SPIRAM);
-	
-	config = ASYNC_MEMCPY_DEFAULT_CONFIG();
-	config.backlog = 64;
-    config.flags = 0;
-	esp_async_memcpy_install_gdma_axi(&config, &driver); // install driver with default DMA engine
 }
 
 bool gfx4desp32P4::uSDchange(){
@@ -151,7 +152,8 @@ bool gfx4desp32P4::uSDchange(){
 }
 
 void gfx4desp32P4::MemCopy(void* to, void* from, uint32_t len){
-	esp_async_memcpy(driver, to, from, len, NULL, NULL);
+	//esp_async_memcpy(driver, to, from, len, NULL, NULL);
+	memcpy(to, from, len);
 }
 
 /****************************************************************************/
@@ -9404,72 +9406,24 @@ void gfx4desp32P4::AngularImageRotary(int valdeg, int xc, int yc, int sa, int im
 */
 /****************************************************************************/
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, const uint8_t* fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt, true);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, uint8_t fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters();
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, gfx4d_font fnt, String* labels){
-  gfx4d_font gfnt;
-  uint8_t sfnt;
-  const uint8_t* cfnt = fontPtr;
-  uint8_t tfno = fno;
-  if(fno == 0){
-	gfnt = gciFont;  
-  } else if(fno == -1){
-	cfnt = fontPtr;
-  } else {
-	sfnt = fno;
-  }	
+  storeTextParameters(); 
   Font(fnt);
   AngularScale(x, y, sa, ea, ticks, tickRadius, ticksMajor, ticksMajorRadius, tickLen, tickW, tickColor, tickMajorLen, tickMajorW, tickMajorColor, hasValues, valueRadius, minVal, maxVal, allowFloat, textColor, labels);
-  if(tfno == 0){
-	Font(gfnt);  
-  } else if(tfno == -1){
-	Font(cfnt, true);
-  } else {
-	Font(sfnt);
-  }	
+  restoreTextParameters();
 }
 
 void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tickRadius, int ticksMajor, int ticksMajorRadius, int tickLen, float tickW, uint32_t tickColor, int tickMajorLen, float tickMajorW, uint32_t tickMajorColor, bool hasValues, int valueRadius, float minVal, float maxVal, bool allowFloat, int textColor, String* labels){
@@ -9478,10 +9432,6 @@ void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tic
   sa += 180;
   int tm = ticksMajor;
   if (tm == 0) tm = 1;
-  uint16_t tcol = textcolor;
-  uint16_t tbcol = textbgcolor;
-  StoreCursPos();
-  bool twr = wrap;
   wrap = false;
   int dir = 0;
   int labCount = 0; 
@@ -9540,9 +9490,6 @@ void gfx4desp32P4::AngularScale(int x, int y, int sa, int ea, int ticks, int tic
     tpos += tickGap;
   }
   if (needsEndWrite) EndWrite();
-  TextColor(tcol, tbcol);
-  RestoreCursPos();
-  wrap = twr;
   if (sen) ScrollEnable(true);
 }
 
@@ -10269,6 +10216,14 @@ bool gfx4desp32P4::CheckBoundaryJPEG(int tx2, int ty2, int tw2, int th2, int ttw
     return true;		
 }
 
+/****************************************************************************/
+/*!
+  @brief  create a CANVAS buffer with width and height dimensions
+  @param  w - width of CANVAS buffer
+  @param  h - height of CANVAS buffer
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::SetCanvasDimensions(int w, int h){
 	__canvasWidth = w;
 	__canvasHeight = h;
@@ -10281,6 +10236,14 @@ void gfx4desp32P4::SetCanvasDimensions(int w, int h){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  create a blend CANVAS buffer with width and height dimensions
+  @param  w - width of blend CANVAS buffer
+  @param  h - height of blend CANVAS buffer
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::SetBlendCanvasDimensions(int w, int h){
 	__canvasWidthARGB = w;
 	__canvasHeightARGB = h;
@@ -10293,6 +10256,18 @@ void gfx4desp32P4::SetBlendCanvasDimensions(int w, int h){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  show rectangular area of CANVAS buffer from given co-ordinates 
+  @param  x - x position in CANVAS buffer
+  @param  y - y position in CANVAS buffer
+  @param  w - width of area of CANVAS buffer
+  @param  h - height of area of CANVAS buffer
+  @param  tx - x position in current frame buffer to show CANVAS buffer area
+  @param  ty - y position in current frame buffer to show CANVAS buffer area
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::ShowCanvas(int x, int y, int w, int h, int tx, int ty){
 	int ttx, tty, ttw, tth;
 	int fbtemp = frame_buffer;
@@ -10317,6 +10292,22 @@ void gfx4desp32P4::ShowCanvas(int x, int y, int w, int h, int tx, int ty){
 	__canvasWindow = true;
 }
 
+/****************************************************************************/
+/*!
+  @brief  show rectangular area of CANVAS buffer and blend with selected frame buffer from given co-ordinates 
+  @param  fb - frame buffer to blend
+  @param  fb2 - secondary frame buffer to blend
+  @param  px - y position in 1st buffer
+  @param  py - y position in 1st buffer
+  @param  x - y position in 2nd buffer
+  @param  y - y position in 2nd buffer
+  @param  w - width of area of frame buffer
+  @param  h - height of area of frame buffer
+  @param  tx - x position in current frame buffer to show buffer area
+  @param  ty - y position in current frame buffer to show buffer area
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::ShowCanvas(int fb, int fb2, int px, int py, int x, int y, int w, int h, int tx, int ty){
 	int ttx, tty, ttw, tth;
 	int ppx, ppy, ppw, pph;
@@ -10357,6 +10348,14 @@ void gfx4desp32P4::ShowCanvas(int fb, int fb2, int px, int py, int x, int y, int
 	__canvasWindowARGB = true;
 }
 
+/****************************************************************************/
+/*!
+  @brief  simple command to update canvas after previous ShowCanvas been called 
+  @param  x - x target position to show CANVAS
+  @param  y - y target position in show CANVAS
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::UpdateCanvas(int tx, int ty){
 	if (!__canvasWindow) return;
 	if (tx != 0xffff && ty != 0xffff){
@@ -10366,6 +10365,14 @@ void gfx4desp32P4::UpdateCanvas(int tx, int ty){
 	}
 }
 
+/****************************************************************************/
+/*!
+  @brief  simple command to update canvas after previous ShowCanvas been called 
+  @param  x - x target position to show blended CANVAS
+  @param  y - y target position in show blended CANVAS
+  @returns bool - nothing
+*/
+/****************************************************************************/
 void gfx4desp32P4::UpdateBlendCanvas(int tx, int ty){
 	if (!__canvasWindowARGB) return;
 	if (tx != 0xffff && ty != 0xffff){
@@ -10389,50 +10396,63 @@ void gfx4desp32P4::setJPEGinputBufferSize(uint32_t s){
 
 /****************************************************************************/
 /*!
-  @brief  Opens a MJPEG video file and set playback parameters
-  @param  fname - name of MJPEG file stored in uSD
-  @param  x - x top left position of video
-  @param  y - y top left position
-  @param  TargetFPS - Target FPS, may not meet this target dependant on size
-  @param  altw - width to be scaled to
-  @param  alth - height to be scaled to
-  @param  bool - true if video restarts at the end
-  @returns true if video open successful
+  @brief  open a MJPEG stream which can be File or HTTP stream
+  @param  stream - the stream to be opened
+  @param  x - x position of where MJPEG will be displayed
+  @param  y - y position of where MJPEG will be displayed
+  @param  altw - scaled width of MJPEG
+  @param  alth - scaled height of MJPEG
+  @param  TargetFPS - FPS at which MJPEG will attempt to play in PlayMJPEGnextFrame
+  @param  loop - to loop playeing MJPEG
+  @param  rewindCb - user callback for when MJPEG ends
+  @param  rewindCtx - TODO, can be nullptr
+  @returns bool - true if stream is successfully openend.
 */
 /****************************************************************************/
-bool gfx4desp32P4::OpenMJPEGvideoFile(String fname, int x, int y, float TargetFPS, int altw, int alth, bool loop){
-	fname = "/" + fname;
-	if (mjpeg) mjpeg.close();
-	mjpeg = SD_MMC.open((char*)fname.c_str());
-	if(mjpeg) _videoOK = true;
-	_videoIsFile = true;
-	_videoSource = MJPEG_VIDEO_FILE;
+bool gfx4desp32P4::OpenMJPEGvideoStream(Stream* stream, int x, int y, int altw, int alth, float TargetFPS, bool loop, MJPEGRewindCallback rewindCb, void* rewindCtx) {
+    if (!stream) {
+        _videoOK = false;
+        return false;
+    }
+    _videoStream = stream;
+    _videoStream->setTimeout(50);
+    _videoRewindCb = rewindCb;
+    _videoRewindCtx = rewindCtx;
     _videoRestart = loop;
-	_videoFileSize = mjpeg.size();
-	OpenMJPEGvideo(TargetFPS, x, y, altw, alth);
-	return _videoOK;
+    _videoUseFPS = (TargetFPS > 0);
+    _videoSource = (TargetFPS <= 0) ? MJPEG_VIDEO_STREAM : MJPEG_VIDEO_FILE;
+    _videoOK = true;
+
+    OpenMJPEGvideo(TargetFPS > 0 ? TargetFPS : 50.0f, x, y, altw, alth);
+    _videoValidBytes = 0;
+    return true;
 }
 
-bool gfx4desp32P4::OpenMJPEGvideoArray(const uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop){
-	_videoArray = array;
-	_videoOK = true;
-	_videoIsFile = false;
-	_videoSource = MJPEG_VIDEO_ARRAY;
-    _videoRestart = loop;
-	_videoFileSize = arraySize;
-	OpenMJPEGvideo(TargetFPS, x, y, altw, alth);
-	return _videoOK;
+/****************************************************************************/
+/*!
+  @brief  open a MJPEG stream which can be File or HTTP stream
+  @param  array - the array to be opened
+  @param  arraySize - size of MJPEG array
+  @param  x - x position of where MJPEG will be displayed
+  @param  y - y position of where MJPEG will be displayed
+  @param  TargetFPS - FPS at which MJPEG will attempt to play in PlayMJPEGnextFrame
+  @param  altw - scaled width of MJPEG
+  @param  alth - scaled height of MJPEG
+  @param  loop - to loop playeing MJPEG
+  @returns bool - true on success.
+*/
+/****************************************************************************/
+bool gfx4desp32P4::OpenMJPEGvideoArray(const uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop) {
+    if (!array || arraySize == 0) {
+        _videoOK = false;
+        return false;
+    }
+    _memStream.setBuffer(array, arraySize);
+    return OpenMJPEGvideoStream(&_memStream, x, y, altw, alth, TargetFPS, loop, rewindMemoryStream, &_memStream);
 }
 
-bool gfx4desp32P4::OpenMJPEGvideoArray(uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop){
-	_videoArray = array;
-	_videoOK = true;
-	_videoIsFile = false;
-	_videoSource = MJPEG_VIDEO_ARRAY;
-    _videoRestart = loop;
-	_videoFileSize = arraySize;
-	OpenMJPEGvideo(TargetFPS, x, y, altw, alth);
-	return _videoOK;
+bool gfx4desp32P4::OpenMJPEGvideoArray(uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop) {
+    return OpenMJPEGvideoArray(static_cast<const uint8_t*>(array), arraySize, x, y, TargetFPS, altw, alth, loop);
 }
 
 void gfx4desp32P4::OpenMJPEGvideo(float Tfps, int x, int y, int altw, int alth){
@@ -10464,7 +10484,7 @@ void gfx4desp32P4::OpenMJPEGvideo(float Tfps, int x, int y, int altw, int alth){
 	_videAspectDone = false;
 	_videoTofset = 0;
 	_videoTnow = micros();
-	if(!JPEGinit) InitializeJPEG();
+	_videoNeedWait = true;
 }
 
 /****************************************************************************/
@@ -10473,15 +10493,19 @@ void gfx4desp32P4::OpenMJPEGvideo(float Tfps, int x, int y, int altw, int alth){
   @returns nothing
 */
 /****************************************************************************/
-void gfx4desp32P4::CloseMJPEGvideo(){
-	if (_videoSource == MJPEG_VIDEO_FILE) mjpeg.close();
-	_videoOK = false;
-	_videoOfst = 0;
-	_videoAddr = 0;
-	_videoRestarting = false;
-	_videoPos = 0;
-	_videoFrameNum = 0;
-	_videoRestart = false;
+
+void gfx4desp32P4::CloseMJPEGvideo() {
+    if (_videoSource == MJPEG_VIDEO_FILE && mjpeg) {
+        mjpeg.close();
+    }
+    _videoStream = nullptr;
+    _videoOK = false;
+    _videoOfst = 0;
+    _videoAddr = 0;
+    _videoRestarting = false;
+    _videoPos = 0;
+    _videoFrameNum = 0;
+    _videoRestart = false;
 }
 
 void gfx4desp32P4::MJPEGkeepAspectRatio(bool kasp){
@@ -10515,120 +10539,158 @@ int gfx4desp32P4::MJPEGgetHeight(){
 
 /****************************************************************************/
 /*!
-  @brief  Play the next frame of previously opened MJPEG video file
+  @brief  Play the next frame of previously opened MJPEG vide file
   @returns The number of current video frame
 */
 /****************************************************************************/
-int64_t gfx4desp32P4::PlayMJPEGnextFrame(bool frcSW){
-	bool gotStart = false;
-	_videoWaitTime = micros() - _videoTnow;
-	if (_videoWaitTime < (_videoTFtimeInt - _videoTofset)) return _videoFrameNum;
-	_videoTnow = micros();
-	if (_videoFrameNum > 0) _videoTofset += (_videoWaitTime - _videoTFtimeInt) ;
-	if(!_videoOK) return 0;
-	if((_videoAddr < _videoFileSize || _videoChunk > 1) || _videoFileSize == -1){
-		if (_videoChunk > 0) mjpeg.read(_videoBuf + _videoOfst, _videoChunk);
-		if (_videoSource == MJPEG_VIDEO_ARRAY){
-			if (_videoChunk > 0) memcpy(_videoBuf + _videoOfst, _videoArray + _videoArrayPos, _videoChunk);
-			_videoArrayPos += _videoChunk;
-		}
-		while (!(_videoBuf[_videoPos] == 0xff && _videoBuf[_videoPos + 1] == 0xd9)){
-			_videoPos ++;
-			if ((((_videoAddr + _videoChunk) >= _videoFileSize) || _videoArrayPos >= _videoFileSize) && _videoFileSize != -1){
-				_videoPos = 0;
-				if (_videoSource == MJPEG_VIDEO_FILE){
-					mjpeg.seek(0);
-				} else if (_videoSource == MJPEG_VIDEO_ARRAY){
-					_videoArrayPos = 0;
-				}
-				_videoChunk = _videoReadSize;
-				_videoOfst = 0;
-				_videoAddr = 0;
-				_videoPos = 0;
-				_videoFrameNum = 0;
-				_videoSkippedFrames = 0;
-				if (_videoRestart == true){
-					_videoRestarting = true;
-				} else {
-					_videoRestarting = false;
-					//CloseMJPEGvideo();
-					return MJPEG_FILE_END;
-				}
-			}
-		}
-		int twO;
-		if(!_videoRestarting){
-			_videoPos += 1;
-			_videoFrameNum ++;
-			_videoAddr += _videoPos;
-			for (int n = 0; n < 2000; n++){
-				if(n > 0){
-					if(_videoBuf[n] == 0xd8 && _videoBuf[n-1] == 0xff){
-						_videoFrameStartOffset = n - 1;
-					    gotStart = true;
-						break;
-					}
-				}							
-			}
-			if (!gotStart) _videoFrameNum = 0;
-			if (((_videoW * _videoH) << 1) > JPEGoutputbufferSize) return MJPEG_SIZE_EXCEEDS_BUFFER;
-			if (_videoPos > MJPEG_BUFFER_SIZE) return MJPEG_INPUT_SIZE_TOO_BIG;
-			if (_videoBuf[_videoFrameStartOffset + _videoPos - _videoFrameStartOffset - 1] != 0xff || _videoBuf[_videoFrameStartOffset + _videoPos - _videoFrameStartOffset + 0] != 0xd9) _videoFrameNum = 0;
-			if (_videoFrameNum > 0){
-				twO = DecodeJPEGfromArray(_videoBuf + _videoFrameStartOffset, _videoPos - _videoFrameStartOffset + 0, _videoW, _videoH, frcSW);
-				_videoW = _jpegWidth ;
-				_videoH = _jpegHeight;
-			}
-			memcpy(_videoBuf, _videoBuf + _videoPos, _videoReadSize - _videoPos);
-			if (_videoFrameNum > 0 && _videoW > 0){
-				if (_videoAltw != -1){
-					DrawJPEGbuffer(_videoX, _videoY, _jpegWidth, _jpegHeight, twO, _videoAltw, _videoAlth);
-				} else {
-					DrawJPEGbuffer(_videoX, _videoY, _jpegWidth, _jpegHeight, twO, _jpegHeight, _jpegWidth);
-				}
-			}
-			_videoChunk = _videoPos;
-			_videoOfst = _videoReadSize - _videoPos;
-			_videoPos = 0;
-		}
-		_videoRestarting = false;
-		if (_videoFrameNum == 1){
-			if (_videoKeepAspect && _videAspectDone == false){
-				float aspSrc = ((float)_jpegWidth) / (float)_jpegHeight;
-				float aspDes = (float)_videoAltw / (float)_videoAlth;
-				if (aspSrc == 1 && aspDes > aspSrc){
-					RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
-					int nh = _videoAltw;
-					_videoAltw = _videoAlth;
-					_videoX += ((nh - _videoAltw) / 2) + (twO / 2);
-				} else if (aspSrc == 1 && aspDes < aspSrc){
-				    RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);	
-					int nh = _videoAlth;
-					_videoAlth = _videoAltw;
-					_videoX += (twO / 2); 
-					_videoY += ((nh - _videoAlth) / 2);
-				} else if (aspSrc > 1 && aspDes > aspSrc){
-					RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
-					int nh = _videoAltw;
-					float vaw; // = _videoAltw;
-					vaw = (float)_videoAlth * aspSrc;
-					_videoX += ((nh - vaw) / 2) + (twO / 2);
-					_videoAltw = vaw;
-				} else if (aspSrc > 1 && aspDes < aspSrc){
-					RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
-					int nh = _videoAlth;
-					float vah; //= _videoAlth;
-					vah = (float)_videoAltw / aspSrc;
-					_videoY += ((nh - vah) / 2);
-					_videoX += (twO / 2); 
-					_videoAlth = vah;
-				}
-				_videAspectDone = true;
-			}
-			_oldJheight = _videoH; _oldJwidth = _videoW;
-		}
-	}
-	return _videoFrameNum;
+int64_t gfx4desp32P4::PlayMJPEGnextFrame(bool frcSW) {
+    bool gotStart = false;
+    if (!_videoOK || !_videoStream) return 0;
+    if (_videoUseFPS && _videoNeedWait) {
+        _videoWaitTime = micros() - _videoTnow;
+        if (_videoWaitTime < (_videoTFtimeInt - _videoTofset)) return _videoFrameNum;
+        _videoTnow = micros();
+        if (_videoFrameNum > 0) _videoTofset += (_videoWaitTime - _videoTFtimeInt);
+        _videoNeedWait = false; // Don't wait again if this frame needs a second chunk read
+    }
+    if (_videoChunk > 0) {
+        int avail = _videoStream->available();
+        if (avail > 0) {
+            size_t toRead = (avail < _videoChunk) ? (size_t)avail : (size_t)_videoChunk;
+            size_t bytesRead = _videoStream->readBytes(_videoBuf + _videoOfst, toRead);
+            _videoOfst += bytesRead;
+            _videoChunk -= bytesRead;
+            _videoValidBytes = _videoOfst;
+            _videoLastDataMs = millis(); // Reset stall timer whenever bytes arrive
+        } else {
+            if (_videoSource != MJPEG_VIDEO_STREAM && _videoValidBytes < 2) {
+                if (_videoRestart && _videoRewindCb) {
+                    _videoRewindCb(_videoRewindCtx);
+                    _videoChunk = _videoReadSize;
+                    _videoOfst = 0;
+                    _videoPos = 0;
+                    _videoValidBytes = 0;
+                    _videoFrameNum = 0;
+                    _videoSkippedFrames = 0;
+                    return 0;
+                }
+                return MJPEG_FILE_END;
+            }
+            if (_videoSource == MJPEG_VIDEO_STREAM && (millis() - _videoLastDataMs > 3000)) {
+                return MJPEG_STREAM_LOST;
+            }
+        }
+    }
+    bool foundEOI = false;
+    while (_videoPos + 1 < (int)_videoValidBytes) {
+        if (_videoBuf[_videoPos] == 0xff && _videoBuf[_videoPos + 1] == 0xd9) {
+            foundEOI = true;
+            break;
+        }
+        _videoPos++;
+    }
+    if (!foundEOI) {
+        if (_videoSource != MJPEG_VIDEO_STREAM && _videoStream->available() == 0) {
+            if (_videoRestart && _videoRewindCb) {
+                _videoRewindCb(_videoRewindCtx);
+                _videoChunk = _videoReadSize;
+                _videoOfst = 0;
+                _videoPos = 0;
+                _videoValidBytes = 0;
+                _videoFrameNum = 0;
+                _videoSkippedFrames = 0;
+                return 0;
+            }
+            return MJPEG_FILE_END;
+        }
+
+        if (_videoValidBytes >= MJPEG_BUFFER_SIZE - 1) {
+            _videoPos = 0;
+            _videoOfst = 0;
+            _videoValidBytes = 0;
+            _videoChunk = _videoReadSize;
+            return MJPEG_INPUT_SIZE_TOO_BIG;
+        }
+        _videoOfst = _videoValidBytes;
+        _videoChunk = (MJPEG_BUFFER_SIZE - 1) - _videoOfst;
+        return _videoFrameNum;
+    }
+    int twO = 0;
+    _videoPos += 1;
+    _videoFrameNum++;
+    int searchLimit = (_videoPos < 2000) ? _videoPos : 2000;
+    for (int n = 1; n < searchLimit; n++) {
+        if (_videoBuf[n] == 0xd8 && _videoBuf[n - 1] == 0xff) {
+            _videoFrameStartOffset = n - 1;
+            gotStart = true;
+            break;
+        }
+    }
+    if (!gotStart) _videoFrameNum = 0;
+    if (((_videoW * _videoH) << 1) > JPEGoutputbufferSize) return MJPEG_SIZE_EXCEEDS_BUFFER;
+    if (_videoPos > MJPEG_BUFFER_SIZE) return MJPEG_INPUT_SIZE_TOO_BIG;
+    if (_videoBuf[_videoPos - 1] != 0xff || _videoBuf[_videoPos] != 0xd9) _videoFrameNum = 0;
+    if (_videoFrameNum > 0) {
+        size_t jpegLen = (_videoPos - _videoFrameStartOffset) + 1;
+        twO = DecodeJPEGfromArray(_videoBuf + _videoFrameStartOffset, jpegLen, _videoW, _videoH, frcSW);
+        _videoW = _jpegWidth;
+        _videoH = _jpegHeight;
+    }
+    int nextFrameStart = _videoPos + 1;
+    int remaining = _videoValidBytes - nextFrameStart;
+    if (remaining > 0) {
+        memmove(_videoBuf, _videoBuf + nextFrameStart, remaining);
+    } else {
+        remaining = 0;
+    }
+
+    if (_videoFrameNum > 0 && _videoW > 0) {
+        if (_videoAltw != -1) {
+            DrawJPEGbuffer(_videoX, _videoY, _jpegWidth, _jpegHeight, twO, _videoAltw, _videoAlth);
+        } else {
+            DrawJPEGbuffer(_videoX, _videoY, _jpegWidth, _jpegHeight, twO, _jpegHeight, _jpegWidth);
+        }
+    }
+    _videoOfst = remaining;
+    _videoValidBytes = remaining;
+    _videoChunk = (_videoOfst < _videoReadSize) ? (_videoReadSize - _videoOfst) : ((MJPEG_BUFFER_SIZE - 1) - _videoOfst);
+    _videoPos = 0;
+    if (_videoFrameNum == 1) {
+        if (_videoKeepAspect && _videAspectDone == false) {
+            float aspSrc = ((float)_jpegWidth) / (float)_jpegHeight;
+            float aspDes = (float)_videoAltw / (float)_videoAlth;
+            if (aspSrc == 1 && aspDes > aspSrc) {
+                RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
+                int nh = _videoAltw;
+                _videoAltw = _videoAlth;
+                _videoX += ((nh - _videoAltw) / 2) + (twO / 2);
+            } else if (aspSrc == 1 && aspDes < aspSrc) {
+                RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
+                int nh = _videoAlth;
+                _videoAlth = _videoAltw;
+                _videoX += (twO / 2);
+                _videoY += ((nh - _videoAlth) / 2);
+            } else if (aspSrc > 1 && aspDes > aspSrc) {
+                RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
+                int nh = _videoAltw;
+                float vaw = (float)_videoAlth * aspSrc;
+                _videoX += ((nh - vaw) / 2) + (twO / 2);
+                _videoAltw = vaw;
+            } else if (aspSrc > 1 && aspDes < aspSrc) {
+                RectangleFilledPPA(_videoX, _videoY, _videoX + _videoAltw - 1, _videoY + _videoAlth - 1, BLACK);
+                int nh = _videoAlth;
+                float vah = (float)_videoAltw / aspSrc;
+                _videoY += ((nh - vah) / 2);
+                _videoX += (twO / 2);
+                _videoAlth = vah;
+            }
+            _videAspectDone = true;
+        }
+        _oldJheight = _videoH;
+        _oldJwidth = _videoW;
+    }
+	_videoNeedWait = true;
+    return _videoFrameNum;
 }
 
 /****************************************************************************/
@@ -10813,3 +10875,70 @@ void gfx4desp32P4::MergeFrameBuffersPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t f
 	if (colorFMT24) opFMT = 1;
 	ppaAccelerator.blend(pto, sfb_hres, sfb_vres, ppx, ppy, ppw, pph, pto2, st_hres, st_vres, ttx, tty, ttw, tth, tpto, _translated[TRANS_W], _translated[TRANS_H], false, _translated[TRANS_X], _translated[TRANS_Y], colorFMT24, setARGB, opFMT);
 }
+
+void gfx4desp32P4::storeTextParameters(){
+	tempf = fno;
+	if (fno == 0){
+		tempfuSD = gciFont;
+	}
+	if (fno == -1){
+		tempfarray = fontPtr;
+		tempfCompressed = fntCmprs;
+	}
+	tempFGcolor = textcolor;
+	tempBGcolor = textbgcolor;
+	tempCurX = cursor_x;
+	tempCurY = cursor_y;
+	tempWrap = wrap;
+}
+
+void gfx4desp32P4::restoreTextParameters(){
+	if (tempf == 1 || tempf == 2){
+	    Font(tempf);
+	}
+	if (tempf == 0){
+		Font(tempfuSD);
+	}
+	if (tempf == -1){
+		Font(tempfarray, tempfCompressed);
+	}
+	TextColor(tempFGcolor, tempBGcolor);
+	MoveTo(tempCurX, tempCurY);
+	wrap = tempWrap;
+}
+
+void gfx4desp32P4::MergeFrameBufferAreasPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int x, int y, int ww, int hh, int alph) {
+    if (x < 0) { ww += x; x = 0; }
+    if (y < 0) { hh += y; y = 0; }
+    if (x + ww > st_hres) ww = st_hres - x;
+    if (y + hh > st_vres) hh = st_vres - y;
+    if (ww <= 0 || hh <= 0) return;
+	ppaAccelerator.setTransAlpha(BLACK, true, alph, alph != 255);
+	int sfb_hres = st_hres; int sfb_vres = st_vres;
+	if (fbfrom1 >= CANVAS_BUFFER && fbfrom1 < CANVAS_BUFFER_ARGB){
+		sfb_hres = altst_hres; sfb_vres = altst_vres;
+	}
+	int ttx, tty, ttw, tth;
+	int ppx, ppy, ppw, pph;
+	int w = width; int h = height;
+	int opFMT = 0;
+	bool setARGB = false;
+	uint16_t* tpto = (uint16_t*)SelectFB(fbto);
+	uint16_t* pto2 = (uint16_t*)SelectFB(fbfrom2);
+	uint16_t* pto = (uint16_t*)SelectFB(fbfrom1);
+	if (fbfrom2 == CANVAS_BUFFER_ARGB) setARGB = true;
+	TranslateCoords(x, y, ww, hh, 0, fbfrom1);
+	ppx = _translated[TRANS_X];
+	ppy = _translated[TRANS_Y];
+	ppw = _translated[TRANS_W];
+	pph = _translated[TRANS_H];
+	TranslateCoords(x, y, ww, hh, 0, fbfrom2);
+	ttx = _translated[TRANS_X];
+	tty = _translated[TRANS_Y];
+	ttw = _translated[TRANS_W];
+	tth = _translated[TRANS_H];
+	TranslateCoords(x, y, ww, hh, 0, fbto);
+	if (colorFMT24) opFMT = 1;
+	ppaAccelerator.blend(pto, sfb_hres, sfb_vres, ppx, ppy, ppw, pph, pto2, st_hres, st_vres, ttx, tty, ttw, tth, tpto, _translated[TRANS_W], _translated[TRANS_H], false, _translated[TRANS_X], _translated[TRANS_Y], colorFMT24, setARGB, opFMT);
+}
+

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 #ifndef __GFX4DESP32__
 #define __GFX4DESP32__
 
@@ -30,8 +33,6 @@
 #include "esp_heap_caps.h"
 #include "driver/jpeg_decode.h"
 #include "jpeg_decoder.h"
-
-#include "esp_async_memcpy.h"
 
 #include "rom/cache.h"
 
@@ -69,8 +70,6 @@
 #define DEFAULT_BK_LIGHT_OFF_LEVEL  !DEFAULT_BK_LIGHT_ON_LEVEL
 #define BEGIN_WITH_BACKLIGHT_OFF    false
 #define BEGIN_WITH_BACKLIGHT_ON     true
-
-//#define DEFAULT_PIN_NUM_BK_LIGHT    2
 
 #define DEFAULT_DISPLAY             "default_display"
 
@@ -341,6 +340,7 @@
 
 #define MJPEG_VIDEO_ARRAY			0x00
 #define MJPEG_VIDEO_FILE			0x01
+#define MJPEG_VIDEO_STREAM			0x02
 
 #define GFX4d_FILE_WRITE            0x14 // unused
 
@@ -437,9 +437,11 @@
 #define WIDGET_ON_CANVAS_ARGB		0x4000
 
 #define MJPEG_BUFFER_SIZE 			0x80000
+#define MJPEG_STREAM_RECONNECT		-6
 #define NO_JPEG_END_MARKER			-5
 #define MJPEG_INPUT_SIZE_TOO_BIG	-4
 #define MJPEG_SIZE_EXCEEDS_BUFFER	-3
+#define MJPEG_STREAM_LOST			-2
 #define MJPEG_FILE_END				-1
 
 #define NO_REPEAT_VIDEO				false
@@ -455,6 +457,48 @@
 #define USE_HARDWARE_DECODER 		false
 #define USE_SOFTWARE_DECODER 		false
 
+typedef void (*MJPEGRewindCallback)(void* context);
+
+class MemoryStream : public Stream {
+private:
+    const uint8_t* _buf;
+    size_t _len;
+    size_t _pos;
+
+public:
+    MemoryStream(const uint8_t* buf = nullptr, size_t len = 0) 
+        : _buf(buf), _len(len), _pos(0) {}
+
+    void setBuffer(const uint8_t* buf, size_t len) {
+        _buf = buf;
+        _len = len;
+        _pos = 0;
+    }
+
+    void reset() { _pos = 0; }
+
+    int available() override {
+        return (_buf && _pos < _len) ? (_len - _pos) : 0;
+    }
+
+    int read() override {
+        return (_buf && _pos < _len) ? _buf[_pos++] : -1;
+    }
+
+    int peek() override {
+        return (_buf && _pos < _len) ? _buf[_pos] : -1;
+    }
+
+    size_t readBytes(char* buffer, size_t length) override {
+        if (!_buf || _pos >= _len) return 0;
+        size_t toCopy = (_len - _pos < length) ? (_len - _pos) : length;
+        memcpy(buffer, _buf + _pos, toCopy);
+        _pos += toCopy;
+        return toCopy;
+    }
+
+    size_t write(uint8_t) override { return 0; }
+};
 
 
 static const uint8_t font1[] = {
@@ -544,6 +588,17 @@ private:
     bool fntCmprsBkup;
     int8_t fnoBkup;
 	float deg2rad = 0.0174532925;
+	
+	// text parameter backups
+	int8_t tempf;
+	const uint8_t* tempfarray;
+	gfx4d_font tempfuSD;
+	bool tempfCompressed;
+	uint16_t tempFGcolor;
+	uint16_t tempBGcolor;
+	int16_t tempCurX;
+	int16_t tempCurY;
+	bool tempWrap;
 
 protected:
 
@@ -771,6 +826,7 @@ public:
     virtual void MergeFrameBuffers(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, uint16_t transColor) = 0;
     virtual void MergeFrameBuffers(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, uint8_t fbfrom3, uint16_t transColor, uint16_t transColor1) = 0;
     void MergeFrameBuffersPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int alph);
+	void MergeFrameBufferAreasPPA(uint8_t fbto, uint8_t fbfrom1, uint8_t fbfrom2, int x, int y, int ww, int hh, int alph);
 	virtual void drawBitmap(int x1, int y1, int x2, int y2, uint16_t* c_data) = 0;
     virtual void CopyFrameBuffer(uint8_t fbto, uint8_t fbfrom1) = 0;
     virtual void CopyFrameBufferLine(int16_t x, int16_t y, int16_t w, int fb) = 0;
@@ -1162,9 +1218,9 @@ public:
 	void UpdateBlendCanvas(int tx = 0xffff, int ty = 0xffff);
 	void PPAblendTransAlpha(uint16_t btcol, bool btEN, uint8_t balphVal, bool baEN);
 	void DrawJPEGbuffer(int x, int y, int w, int h, int twO, int altw = -1, int alth = -1);
-	bool OpenMJPEGvideoFile(String fname, int x, int y, float TargetFPS, int altw = -1, int alth = -1, bool loop = false);
-	bool OpenMJPEGvideoArray(const uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop = false);
-	bool OpenMJPEGvideoArray(uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw, int alth, bool loop = false);
+	bool OpenMJPEGvideoStream(Stream* stream, int x, int y, int altw = -1, int alth = -1, float TargetFPS = 0.0f, bool loop = false, MJPEGRewindCallback rewindCb = nullptr, void* rewindCtx = nullptr);
+	bool OpenMJPEGvideoArray(const uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw = -1, int alth = -1, bool loop = false);
+	bool OpenMJPEGvideoArray(uint8_t* array, uint32_t arraySize, int x, int y, float TargetFPS, int altw = -1, int alth = -1, bool loop = false);
 	void OpenMJPEGvideo(float tfps, int x, int y, int altw, int alth);
 	void MJPEGkeepAspectRatio(bool kasp);
 	void MJPEGTargetFPS(float fps);
@@ -1182,6 +1238,8 @@ public:
 	uint16_t getLastJPEGwidth(void);
 	uint16_t getLastJPEGheight(void);
 	uint16_t getLastJPEGpaddingWidth(void);
+	void storeTextParameters();
+	void restoreTextParameters();
     uint8_t GFX4dESP32_RED;
     uint8_t GFX4dESP32_BLUE;
     uint8_t GFX4dESP32_GREEN;
@@ -1445,8 +1503,6 @@ public:
 	uint16_t JPEGiSize[2];
 	bool WidgetAlloc;
 	bool jpegWidgetFramesAlloc;
-	async_memcpy_config_t config;
-    async_memcpy_handle_t driver = NULL;
 	int64_t _videoWaitTime;
 	int64_t _videoTofset;
 	int _canvasTouched;
@@ -1454,7 +1510,14 @@ public:
 	uint16_t lastJPEGpadding;
 	uint32_t JPEGsoftInpBuffSize;
 	uint32_t JPEGhardInpBuffSize;
-
+	Stream* _videoStream = nullptr;
+	MemoryStream _memStream;
+    MJPEGRewindCallback _videoRewindCb = nullptr;
+    void* _videoRewindCtx = nullptr;
+    bool _videoUseFPS = true;
+    size_t _videoValidBytes = 0;
+	uint32_t _videoLastDataMs = 0;
+	bool _videoNeedWait = true;
 };
 
 #endif

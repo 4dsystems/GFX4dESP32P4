@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 // 10.1 inch Init codes
 const jd9365_lcd_init_cmd_t lcd_init_cmd1[] = {
 	{0xE0, (uint8_t[]){0x00}, 1, 0},

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 4D Systems Pty Ltd
+
 
 #include "gfx4desp32_mipi_panel.h"
 
@@ -33,8 +36,8 @@
 #include "esp_rom_gpio.h"
 #include "Mipi_Init_Codes.h"
 #include "Wire.h"
+#include "esp_idf_version.h"
 
-//#include "esp_async_memcpy.h"
 #include "esp_heap_caps.h"
 #include "hal/cache_hal.h"
 
@@ -48,6 +51,10 @@
 #define EXAMPLE_VOICE_VOLUME 85                  // 0 - 100
 #define EXAMPLE_MIC_GAIN (es8311_mic_gain_t)(3)  // 0 - 7
 #define EXAMPLE_RECV_BUF_SIZE (10000)
+
+//#ifndef MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT
+//#define MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT MIPI_DSI_DPI_CLK_SRC_DEFAULT;
+//#endif
 
 static es8311_handle_t es_handle;
 const char *TAG = "esp32p4_i2s_es8311";
@@ -97,25 +104,7 @@ gfx4desp32_mipi_panel::gfx4desp32_mipi_panel(
 gfx4desp32_mipi_panel::~gfx4desp32_mipi_panel() {}
 
 void gfx4desp32_mipi_panel::FrameBufferCopy(uint8_t* srcbuff, int srcX1, int srcY1, int srcX2, int srcY2, uint8_t* destbuff, int destX, int destY){
-  /*
-  esp_async_fbcpy_trans_desc_t fbcpy_trans_config = {
-	.src_buffer = srcbuff,
-    .dst_buffer = (void *)SelectFB(frame_buffer),
-    .src_buffer_size_x = st_hres,
-    .src_buffer_size_y = st_hres,
-    .dst_buffer_size_x = st_hres,
-    .dst_buffer_size_y = st_vres,
-    .src_offset_x = srcX1,
-    .src_offset_y = srcY1,
-    .dst_offset_x = destX,
-    .dst_offset_y = destY,
-    .copy_size_x = srcX2 - srcX1,
-    .copy_size_y = srcY2 - srcY1,
-    .pixel_format_unique_id = {
-      .color_type_id = mipi_dpi_panel->in_color_format,
-    }
-  };
-  */
+  
 }
 
 void gfx4desp32_mipi_panel::DisplayInit(int* mpconfig, int freq) {
@@ -133,7 +122,11 @@ void gfx4desp32_mipi_panel::DisplayInit(int* mpconfig, int freq) {
   esp_lcd_dsi_bus_config_t bus_config = {
     .bus_id = 0,
     .num_data_lanes = 2,
-    .phy_clk_src = MIPI_DSI_PHY_CLK_SRC_DEFAULT,
+#if defined(CONFIG_ESP32P4_SELECTS_REV_LESS_V3) // Hardware Rev 1.x
+    .phy_clk_src = MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT_LEGACY,
+#else                                           // Hardware Rev 2.x
+    .phy_clk_src = MIPI_DSI_PHY_PLLREF_CLK_SRC_DEFAULT,
+#endif
     .lane_bit_rate_mbps = mpconfig[MIPI_DSI_LANE_RATE_MBPS],
   };
   ESP_ERROR_CHECK(esp_lcd_new_dsi_bus(&bus_config, &mipi_dsi_bus));
@@ -149,56 +142,26 @@ void gfx4desp32_mipi_panel::DisplayInit(int* mpconfig, int freq) {
   ESP_ERROR_CHECK(esp_lcd_new_panel_io_dbi(mipi_dsi_bus, &dbi_config, &mipi_dbi_io));
 
   ESP_LOGI(TAG, "Install MIPI DSI LCD data panel");
-  //esp_lcd_panel_handle_t mipi_dpi_panel = NULL;
-  esp_lcd_dpi_panel_config_t dpi_config;
-  if (mpconfig[INPUT_COLOUR_FMT] == 24){
-  dpi_config = {
-    .virtual_channel = 0,
-    .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
-	.dpi_clock_freq_mhz = mpconfig[MIPI_DPI_CLK_MHZ],
-    .in_color_format = LCD_COLOR_FMT_RGB888, // LCD_COLOR_FMT_RGB888,
-    //.out_color_format = LCD_COLOR_FMT_RGB888, // Output as RGB888
-	.video_timing = {
-      .h_size = mpconfig[MIPI_WIDTH],
-      .v_size = mpconfig[MIPI_HEIGHT],
-      .hsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_HPW],
-      .hsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_HBP],
-      .hsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_HFP],
-      .vsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_VPW],
-      .vsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_VBP],
-      .vsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_VFP],
-    },
-    .flags = {
-      .use_dma2d = true,   // use DMA2D to copy draw buffer into frame buffer
-      .disable_lp = true,  // disable low power mode
-    }
-  };
-  } else {
-  dpi_config = {
-    .virtual_channel = 0,
-    .dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT,
-    .dpi_clock_freq_mhz = mpconfig[MIPI_DPI_CLK_MHZ],
-    .in_color_format = LCD_COLOR_FMT_RGB565, // LCD_COLOR_FMT_RGB888,
-	.video_timing = {
-      .h_size = mpconfig[MIPI_WIDTH],
-      .v_size = mpconfig[MIPI_HEIGHT],
-      .hsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_HPW],
-      .hsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_HBP],
-      .hsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_HFP],
-      .vsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_VPW],
-      .vsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_VBP],
-      .vsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_VFP],
-    },
-    .flags = {
-      .use_dma2d = true,   // use DMA2D to copy draw buffer into frame buffer
-      .disable_lp = true,  // disable low power mode
-    }
-  };	  
-  }
-  if (freq != 0){
-	  dpi_config.dpi_clock_freq_mhz = freq;
-  }
+  esp_lcd_dpi_panel_config_t dpi_config = {};
+  dpi_config.virtual_channel = 0;
+  dpi_config.dpi_clk_src = MIPI_DSI_DPI_CLK_SRC_DEFAULT;
+  dpi_config.dpi_clock_freq_mhz = (freq != 0) ? freq : mpconfig[MIPI_DPI_CLK_MHZ];
+  dpi_config.in_color_format = (mpconfig[INPUT_COLOUR_FMT] == 24) ? LCD_COLOR_FMT_RGB888 : LCD_COLOR_FMT_RGB565;
   
+  dpi_config.video_timing.h_size = mpconfig[MIPI_WIDTH];
+  dpi_config.video_timing.v_size = mpconfig[MIPI_HEIGHT];
+  dpi_config.video_timing.hsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_HPW];
+  dpi_config.video_timing.hsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_HBP];
+  dpi_config.video_timing.hsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_HFP];
+  dpi_config.video_timing.vsync_pulse_width = mpconfig[MIPI_DPI_TIMINGS_VPW];
+  dpi_config.video_timing.vsync_back_porch = mpconfig[MIPI_DPI_TIMINGS_VBP];
+  dpi_config.video_timing.vsync_front_porch = mpconfig[MIPI_DPI_TIMINGS_VFP];
+
+  dpi_config.flags.disable_lp = true;
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
+  dpi_config.flags.use_dma2d = true;  // Handled via flag in Core 3.x (IDF 5.x)
+#endif
+
   jd9365_vendor_config_t vendor_config = {
     .mipi_config = {
       .dsi_bus = mipi_dsi_bus,
@@ -226,13 +189,18 @@ void gfx4desp32_mipi_panel::DisplayInit(int* mpconfig, int freq) {
     vendor_config.init_cmds_size = sizeof(lcd_init_cmd6) / sizeof(lcd_init_cmd6[0]);    
   }
 
-  esp_lcd_panel_dev_config_t lcd_dev_config = {
-    .reset_gpio_num = mpconfig[MIPI_DSI_RESET],
-    .rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB,
-    .bits_per_pixel = 16,  // 16 bits per pixel for RGB565
-    .vendor_config = &vendor_config,
-  };
+  // Member assignment avoids C++ designated-initializer ordering errors across IDF versions
+  esp_lcd_panel_dev_config_t lcd_dev_config = {};
+  lcd_dev_config.reset_gpio_num = (gpio_num_t)mpconfig[MIPI_DSI_RESET];
+  lcd_dev_config.rgb_ele_order = LCD_RGB_ELEMENT_ORDER_RGB;
+  lcd_dev_config.bits_per_pixel = 16;  // 16 bits per pixel for RGB565
+  lcd_dev_config.vendor_config = &vendor_config;
+
   ESP_ERROR_CHECK(esp_lcd_new_panel_jd9365(mipi_dbi_io, &lcd_dev_config, &mipi_dpi_panel));
+
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+  ESP_ERROR_CHECK(esp_lcd_dpi_panel_enable_dma2d(mipi_dpi_panel));  // Required in Core 4.0.0 (IDF 6.0)
+#endif
 
   ESP_ERROR_CHECK(esp_lcd_panel_reset(mipi_dpi_panel));
   ESP_ERROR_CHECK(esp_lcd_panel_init(mipi_dpi_panel));
@@ -347,17 +315,7 @@ void gfx4desp32_mipi_panel::__begin() {
         Wire.begin(7, 8, 400000);
         I2CInit = true;
     }
-    DisplayType = DISP_INTERFACE_MIPI;	
-	//const uint32_t PSRAM_ALIGN = cache_hal_get_cache_line_size(CACHE_LL_LEVEL_EXT_MEM, CACHE_TYPE_DATA);
-    //const uint32_t INTRAM_ALIGN = PSRAM_ALIGN;
-	//config = ASYNC_MEMCPY_DEFAULT_CONFIG();
-	config.backlog = 8;
-    //config.dma_burst_size = 1024;
-	//config.sram_trans_align = 16;
-    //config.psram_trans_align = 16;
-    //config.flags = 0;
-	//esp_async_memcpy_install_gdma_axi(&config, &driver); // install driver with default DMA engine
-	//esp_async_fbcpy_install(&configfbcpy, &driverfbcpy);
+    DisplayType = DISP_INTERFACE_MIPI;
 }
 
 /****************************************************************************/
