@@ -63,6 +63,15 @@ Their notices must be retained when you redistribute this library.
 - This driver is not part of the library in `src/`. Programs built from the InternetRadio
   example include it and are therefore subject to the GPL-3.0.
 
+## Noto Sans font (TextWindow_X example)
+- Files: `examples/TextWindow_X/TextWindow_X.ImgData/Noto Sans-16____A.font` and the
+  `IFont1` bitmap font array in `examples/TextWindow_X/TextWindow_XConst.h`
+- Upstream: https://github.com/notofonts/latin-greek-cyrillic
+- Copyright: 2022 The Noto Project Authors
+- License: SIL Open Font License, Version 1.1. The full license text is in
+  `examples/TextWindow_X/TextWindow_X.ImgData/OFL.txt` and must be retained.
+- Modifications by 4D Systems: converted to a 16 pt bitmap font by Workshop4.
+
 ## GT911 touch driver
 - Files: `src/GT911.h`, `src/GT911.cpp`, `src/GT911_Structs.h`
 - Derived from https://github.com/alex-code/GT911, which is based on
